@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SEO-монитор chisw.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: newsroom graphics desk — finding first, numbers with their change, then what to do.
+   IDEA: a lab poster for one website: oxford-blue band, white result panels, magenta for the result that matters.
+   PICTURE: 56-day traffic line (current period vs previous) leads the first screen beside the KPI grid.
+   COLOUR and TYPE: oxford blue #0b1f4b, white, magenta #e0115f; Red Hat Display 700 / Red Hat Text.
+   LAYOUT: sticky band with tabs + refresh; panels in a 12-col grid that stacks below 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0e1a3d);--ink:light-dark(#0b1f4b,#e6ebf7);--mute:light-dark(#5b6787,#93a0c2);--line:light-dark(#dde3ef,#1f2d57);--band:#0b1f4b;--acc:#e0115f;--good:light-dark(#0d7a4f,#3ed39a);--bad:light-dark(#c4123f,#ff6b93);--soft:light-dark(#f5f7fb,#0a1534)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:22px}h3{font-size:17px}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:wait}
+input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.mute{color:var(--mute)}.small{font-size:13px}
+.up{color:var(--good)}.down{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:1240px;margin:auto;padding:14px max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.top h1{font-size:22px;flex:1 1 220px}
+.top h1 small{display:block;font:500 13px "Red Hat Text",sans-serif;color:#aab6d6;margin-top:3px}
+.top .btn{background:transparent;color:#fff;border-color:#33477e}
+.top .btn.pri{background:var(--acc);border-color:var(--acc)}
+.tabs{max-width:1240px;margin:auto;padding:0 max(4vw,16px);display:flex;gap:4px;overflow-x:auto}
+.tab{flex:none;color:#c6cfe6;text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;font-weight:600}
+.tab[aria-current=page]{color:#fff;border-color:var(--acc)}
+.status{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+.status div{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#16295e;color:#fff;font-size:14px}
+.status div:empty{display:none}
+</style>
+<header class="top">
+  <div class="in">
+    <h1>SEO-монитор chisw.com<small id="stamp">Данные ещё не загружены</small></h1>
+    <button class="btn pri" id="refresh">Обновить данные</button>
+    <button class="btn" id="openSettings" aria-label="Настройки доступа">Доступ</button>
+  </div>
+  <div class="status"><div id="statusLine" role="status"></div></div>
+  <nav class="tabs" aria-label="Разделы">
+    <a class="tab" href="#overview">Обзор</a>
+    <a class="tab" href="#keywords">Ключевые слова</a>
+    <a class="tab" href="#competitors">Конкуренты</a>
+    <a class="tab" href="#report">Отчёт</a>
+  </nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 60px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}
+@media(max-width:900px){.s8,.s4,.s5,.s7{grid-column:span 12}}
+@media(max-width:760px){.s6{grid-column:span 12}}
+.p>h2,.p>h3{margin-bottom:10px}
+.lede{font-size:15px;color:var(--mute);margin:-4px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{padding:12px 14px;border-radius:12px;background:var(--soft)}
+.kpi b{display:block;font:700 clamp(22px,3vw,30px)/1.1 "Red Hat Display",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi i{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.legend b{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td a{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.bar{height:8px;border-radius:4px;background:var(--acc);opacity:.85}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.chip.commercial,.chip.transactional{background:#e0115f1a;border-color:#e0115f55}
+.recs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.recs li{padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--mute)}
+.recs li.alert{border-color:var(--bad)}.recs li.good{border-color:var(--good)}.recs li.todo{border-color:var(--acc)}
+.recs b{display:block}.recs span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.md h2,.md h3{font-size:17px;margin:16px 0 6px}.md p,.md ul,.md ol{margin:0 0 8px}.md li{margin:2px 0}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row input{flex:1 1 240px}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.subtabs button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:14px}
+.subtabs button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.hist{display:flex;gap:8px;flex-wrap:wrap}
+.hist button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.card h3{margin-bottom:6px}
+.err{color:var(--bad);font-size:14px}
+@media print{.top,#v-report .row,#chHist,.p:has(#chHist){display:none!important}body{background:#fff}.p{border:0;padding:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<main>
+  <section id="v-overview" hidden></section>
+  <section id="v-keywords" hidden></section>
+  <section id="v-competitors" hidden></section>
+  <section id="v-report" hidden></section>
+</main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#070f26b3}
+dialog form{padding:22px;display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-weight:600;font-size:14px}
+dialog ol{margin:0;padding-left:20px;font-size:14px;color:var(--mute)}
+</style>
+<dialog id="settings">
+  <form method="dialog" id="setForm">
+    <h2>Доступ к данным</h2>
+    <p class="mute small" style="margin:0">Страница читает данные прямо из приватного репозитория GitHub. Токен хранится только в этом браузере и никуда больше не отправляется.</p>
+    <label>Репозиторий<input id="fRepo" value="marusyyyyaaaa/seo-monitor" autocomplete="off"></label>
+    <label>Ветка<input id="fBranch" value="main" autocomplete="off"></label>
+    <label>Токен GitHub<input id="fToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    <ol>
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+      <li>Repository access → Only select repositories → seo-monitor</li>
+      <li>Permissions: <b>Contents</b> — Read-only, <b>Actions</b> — Read and write</li>
+      <li>Срок — 90 дней, затем вставьте токен сюда</li>
+    </ol>
+    <button class="btn" type="button" id="shareLink">Скопировать ссылку с доступом</button><p class="small" id="shareOut" style="margin:0;overflow-wrap:anywhere"></p>
+    <div class="row"><button class="btn pri" value="save">Сохранить</button><button class="btn" value="cancel" formnovalidate>Отмена</button><button class="btn" value="forget" formnovalidate>Забыть токен</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('ru-RU');
+const fmt=v=>v==null||v===''?'—':typeof v==='number'?nf.format(v):esc(v);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('seo.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('seo.'+k,JSON.stringify(v))}catch{}}};
+let cfg=store.get('cfg',{repo:'marusyyyyaaaa/seo-monitor',branch:'main',token:''});
+const D={latest:null,history:[],kwIndex:[],compIndex:[],kw:null,comp:null};
+const LOC={2840:'США',2826:'Великобритания',2124:'Канада',2036:'Австралия',2276:'Германия',2528:'Нидерланды'};
+
+/* ---------- GitHub API ---------- */
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,{method:opt.method||'GET',cache:'no-store',
+    headers:{Authorization:'Bearer '+cfg.token,Accept:opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})},
+    body:opt.body?JSON.stringify(opt.body):undefined});
+  if(r.status===401)throw new Error('Токен не подходит или истёк — откройте «Доступ».');
+  return r;
+}
+async function readJSON(p){const r=await gh('/contents/data/'+p+'?ref='+encodeURIComponent(cfg.branch),{raw:true});if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status+' при чтении '+p);return r.json()}
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function dispatch(wf,inputs){
+  const r=await gh('/actions/workflows/'+wf+'/dispatches',{method:'POST',body:{ref:cfg.branch,inputs}});
+  if(r.status!==204)throw new Error('Не удалось запустить '+wf+' ('+r.status+'). Проверьте право Actions: Read and write.');
+}
+async function watch(wf,id,label){
+  const t0=Date.now();let run=null;
+  while(Date.now()-t0<20*60e3){
+    await new Promise(r=>setTimeout(r,run?8000:4000));
+    const r=await gh('/actions/workflows/'+wf+'/runs?event=workflow_dispatch&per_page=15');
+    if(r.ok){run=(await r.json()).workflow_runs.find(x=>(x.display_title||'').includes('['+id+']'))||run}
+    const sec=Math.round((Date.now()-t0)/1000);
+    status(label+': '+(run?({queued:'в очереди',in_progress:'выполняется',completed:'завершено'}[run.status]||run.status):'запускается')+' · '+sec+' с');
+    if(run&&run.status==='completed'){
+      if(run.conclusion!=='success')throw new Error(label+' завершилось с ошибкой. Лог: '+run.html_url);
+      await new Promise(r=>setTimeout(r,3000));return run;
+    }
+  }
+  throw new Error(label+': слишком долго, проверьте вкладку Actions в GitHub.');
+}
+function status(t,isErr){const s=$('#statusLine');s.textContent=t||'';s.style.background=isErr?'#7a0d33':''}
+
+/* ---------- helpers ---------- */
+function delta(cur,prev,invert,suffix='%'){
+  if(cur==null||!prev)return '';
+  const d=invert?prev-cur:(cur-prev)/prev*100;const v=invert?Math.round(d*10)/10:Math.round(d*10)/10;
+  if(!v)return '<i class="mute">без изменений</i>';
+  return '<i class="'+(v>0?'up':'down')+'">'+(v>0?'▲ +':'▼ ')+nf.format(v)+(invert?'':suffix)+'</i>';
+}
+function kpi(label,cur,prev,opt={}){
+  const v=opt.pct?fmt(cur)+'%':opt.dur?Math.round(cur/60)+' мин '+Math.round(cur%60)+' с':fmt(cur);
+  return '<div class="kpi"><span>'+esc(label)+'</span><b>'+v+'</b>'+delta(cur,prev,opt.invert)+'</div>';
+}
+function table(cols,rows,empty='Нет данных'){
+  if(!rows||!rows.length)return '<p class="empty">'+esc(empty)+'</p>';
+  return '<div class="scroll"><table class="stack"><thead><tr>'+cols.map(c=>'<th class="'+(c.n?'n':'')+'">'+esc(c.h)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(r=>'<tr>'+cols.map(c=>'<td class="'+(c.n?'n':'')+'">'+(c.f?c.f(r):fmt(r[c.k]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const link=u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(String(u).replace(/^https?:\/\/(www\.)?/,''))+'</a>';
+const chg=v=>v==null?'—':'<span class="'+(v>=0?'up':'down')+'">'+(v>0?'+':'')+nf.format(v)+'%</span>';
+const intent=i=>i?'<span class="chip '+esc(i)+'">'+esc({informational:'инфо',commercial:'коммерч.',transactional:'транзакц.',navigational:'навигац.'}[i]||i)+'</span>':'—';
+function md(t){
+  const lines=esc(t||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n');let h='',list=null;
+  const close=()=>{if(list){h+='</'+list+'>';list=null}};
+  for(const l of lines){
+    const m=l.match(/^\s*([-*]|\d+\.)\s+(.*)/);
+    if(/^#{1,3}\s/.test(l)){close();h+='<h3>'+l.replace(/^#+\s/,'')+'</h3>'}
+    else if(m){const t=/\d/.test(m[1])?'ol':'ul';if(list!==t){close();h+='<'+t+'>';list=t}h+='<li>'+m[2]+'</li>'}
+    else if(l.trim()){close();h+='<p>'+l+'</p>'}
+  }
+  close();return h;
+}
+function lineChart(el,lines,split){
+  const svg=el.querySelector('svg');
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight,pl=W<520?8:48,pr=12,pt=10,pb=24;if(!W)return;
+    const n=Math.max(...lines.map(l=>l.v.length));let out='';
+    lines.forEach((l,li)=>{
+      const max=Math.max(...l.v,1);const x=i=>pl+(W-pl-pr)*i/Math.max(n-1,1);const y=v=>pt+(H-pt-pb)*(1-v/max);
+      if(li===0){
+        for(let g=0;g<=4;g++){const yy=pt+(H-pt-pb)*g/4;out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/>';
+          if(W>=520)out+='<text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+nf.format(Math.round(max*(1-g/4)))+'</text>'}
+        if(split){const xs=x(split);out+='<rect x="'+xs+'" y="'+pt+'" width="'+(W-pr-xs)+'" height="'+(H-pt-pb)+'" fill="var(--acc)" opacity=".05"/><text x="'+(xs+6)+'" y="'+(pt+14)+'" font-size="11" fill="var(--mute)">текущий период</text>'}
+        const lab=[0,Math.floor(n/2),n-1];lab.forEach((i,k)=>{if(l.d[i])out+='<text x="'+x(i)+'" y="'+(H-6)+'" font-size="11" fill="var(--mute)" text-anchor="'+(k===0?'start':k===2?'end':'middle')+'">'+esc(l.d[i].slice(5))+'</text>'});
+      }
+      out+='<polyline fill="none" stroke="'+l.c+'" stroke-width="'+(li?1.5:2.5)+'" '+(li?'stroke-dasharray="4 3"':'')+' points="'+l.v.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+    });
+    svg.innerHTML=out;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+function spark(v){if(!v||v.length<2)return '';const max=Math.max(...v,1);return '<svg viewBox="0 0 100 24" width="100" height="24" aria-hidden="true"><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="'+v.map((y,i)=>(i*100/(v.length-1))+','+(22-20*y/max)).join(' ')+'"/></svg>'}
+
+/* ---------- Overview ---------- */
+function renderOverview(){
+  const el=$('#v-overview'),L=D.latest;
+  if(!L){el.innerHTML='<div class="p empty">Данных пока нет. Нажмите «Обновить данные» — первый сбор займёт 2–4 минуты.</div>';return}
+  const g=L.gsc||{},a=L.ga4||{},c=L.clarity||{},gt=(g.totals||{}).all,at=a.totals,pr=L.period||{};
+  let h='<div class="grid">';
+  h+='<div class="p s12"><h2>'+headline(L)+'</h2><p class="lede">Период '+esc(pr.start)+' — '+esc(pr.end)+', сравнение с предыдущими '+esc(pr.days||28)+' днями. Запросы и позиции — по США.</p><div class="kpis">'+
+    (gt?kpi('Клики из Google',gt.cur.clicks,gt.prev.clicks)+kpi('Показы',gt.cur.impressions,gt.prev.impressions)+kpi('CTR',gt.cur.ctr,gt.prev.ctr,{pct:1})+kpi('Средняя позиция',gt.cur.position,gt.prev.position,{invert:1}):'')+
+    (at?kpi('Сессии GA4',at.cur.sessions,at.prev.sessions)+kpi('Пользователи',at.cur.totalUsers,at.prev.totalUsers)+kpi('Вовлечённость',at.cur.engagementRate,at.prev.engagementRate,{pct:1})+(a.has_key_events?kpi('Ключевые события',at.cur.keyEvents,at.prev.keyEvents):''):'')+
+    '</div>'+errs(L.errors)+'</div>';
+  h+='<div class="p s8"><h3>Клики из Google и сессии по дням</h3><div class="fig" id="chMain"><svg></svg></div><div class="legend"><span><b style="background:var(--acc)"></b>Клики (GSC)</span><span><b style="background:var(--mute)"></b>Сессии (GA4), пунктир</span></div></div>';
+  h+='<div class="p s4"><h3>Каналы трафика</h3>'+channels(a.channels)+'</div>';
+  h+='<div class="p s12"><h2>Что сделать</h2><p class="lede">Правила по порогам: падение кликов, низкий CTR, позиции 8–20, низкая вовлечённость, rage-клики.</p>'+recs(L.recommendations)+'</div>';
+  h+='<div class="p s12"><h2>Запросы</h2><div class="subtabs" id="qTabs">'+[['striking_distance','В шаге от топ-10'],['new','Новые'],['growing','Растущие'],['movers_up','Выросли позиции'],['movers_down','Упали позиции'],['top_queries','Топ по кликам']].map(([k,t],i)=>'<button data-k="'+k+'" aria-pressed="'+!i+'">'+t+' <span class="mute">'+((g[k]||[]).length)+'</span></button>').join('')+'</div><div id="qTable"></div></div>';
+  h+='<div class="p s6"><h3>Страницы в поиске</h3>'+table([{h:'Страница',f:r=>link(r.page)},{h:'Клики',k:'clicks',n:1},{h:'Δ',n:1,f:r=>chg(r.clicks_change)},{h:'CTR',n:1,f:r=>r.ctr+'%'}],(g.top_pages||[]).slice(0,12))+'</div>';
+  h+='<div class="p s6"><h3>Страницы по сессиям (GA4)</h3>'+table([{h:'Путь',f:r=>esc(r.path)},{h:'Сессии',k:'sessions',n:1},{h:'Δ',n:1,f:r=>chg(r.change)},{h:'Вовлеч.',n:1,f:r=>r.engagementRate+'%'}],(a.top_pages||[]).slice(0,12))+'</div>';
+  h+='<div class="p s6"><h3>Низкий CTR при большом числе показов</h3>'+table([{h:'Страница',f:r=>link(r.page)},{h:'Показы',k:'impressions',n:1},{h:'CTR',n:1,f:r=>r.ctr+'%'}],g.low_ctr_pages,'Таких страниц нет')+'</div>';
+  h+='<div class="p s6"><h3>Теряют клики</h3>'+table([{h:'Страница',f:r=>link(r.page)},{h:'Было',k:'prev_clicks',n:1},{h:'Стало',k:'clicks',n:1}],g.losing_pages,'Таких страниц нет')+'</div>';
+  h+='<div class="p s12"><h2>Поведение на сайте — Microsoft Clarity</h2>'+clarity(c)+'</div>';
+  h+='<div class="p s12 md"><h2>Анализ Claude</h2>'+(L.analysis?md(L.analysis):'<p class="empty">Анализ не получен</p>')+'</div>';
+  h+='</div>';el.innerHTML=h;
+  if(g.series&&g.series.length){
+    const gs=g.series,gm=new Map((a.series||[]).map(s=>[s.date,s.sessions]));
+    lineChart($('#chMain'),[{c:'var(--acc)',v:gs.map(s=>s.clicks),d:gs.map(s=>s.date)},{c:'var(--mute)',v:gs.map(s=>gm.get(s.date)||0),d:gs.map(s=>s.date)}],gs.findIndex(s=>s.date>=pr.start));
+  }
+  const qt=$('#qTabs');const show=k=>{qt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#qTable').innerHTML=queryTable(k,g[k])};
+  qt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});show('striking_distance');
+}
+function headline(L){
+  const t=((L.gsc||{}).totals||{}).all;if(!t||!t.prev.clicks)return 'Сводка по chisw.com';
+  const d=Math.round((t.cur.clicks-t.prev.clicks)/t.prev.clicks*100);
+  return d===0?'Органический трафик держится на уровне прошлого периода':'Клики из Google '+(d>0?'выросли на ':'снизились на ')+Math.abs(d)+'% за 28 дней';
+}
+function errs(e){return e&&e.length?'<p class="err">Часть данных не собралась: '+e.map(x=>esc(x.step)+' — '+esc(x.error)).join('; ')+'</p>':''}
+function recs(r){return r&&r.length?'<ul class="recs">'+r.map(x=>'<li class="'+esc(x.level)+'"><b>'+esc(x.area)+': '+esc(x.title)+'</b><span>'+esc(x.detail)+'</span></li>').join('')+'</ul>':'<p class="empty">Срочных задач нет</p>'}
+function channels(ch){
+  if(!ch||!ch.length)return '<p class="empty">Нет данных</p>';const max=Math.max(...ch.map(c=>c.sessions));
+  return ch.map(c=>'<div style="margin:0 0 10px"><div class="row" style="justify-content:space-between;gap:6px"><span>'+esc(c.channel)+'</span><span class="small"><b>'+fmt(c.sessions)+'</b> '+chg(c.change)+'</span></div><div class="bar" style="width:'+(c.sessions/max*100)+'%"></div></div>').join('');
+}
+function queryTable(k,rows){
+  const base=[{h:'Запрос',f:r=>esc(r.query)}];
+  const cols={striking_distance:[{h:'Позиция',k:'position',n:1},{h:'Показы',k:'impressions',n:1},{h:'Клики',k:'clicks',n:1}],
+    new:[{h:'Показы',k:'impressions',n:1},{h:'Клики',k:'clicks',n:1},{h:'Позиция',k:'position',n:1}],
+    growing:[{h:'Рост показов',n:1,f:r=>'<span class="up">+'+fmt(r.growth)+'%</span>'},{h:'Показы',k:'impressions',n:1},{h:'Позиция',k:'position',n:1}],
+    movers_up:[{h:'Было',k:'prev_position',n:1},{h:'Стало',k:'position',n:1},{h:'Показы',k:'impressions',n:1}],
+    movers_down:[{h:'Было',k:'prev_position',n:1},{h:'Стало',k:'position',n:1},{h:'Показы',k:'impressions',n:1}],
+    top_queries:[{h:'Клики',k:'clicks',n:1},{h:'Показы',k:'impressions',n:1},{h:'Позиция',k:'position',n:1}]}[k];
+  return table(base.concat(cols),(rows||[]).slice(0,25));
+}
+function clarity(c){
+  if(!c||!c.enabled)return '<p class="mute">Clarity не подключён. Добавьте секрет <b>CLARITY_TOKEN</b> в GitHub (Settings → Secrets → Actions). Токен берётся в Clarity: Settings → Data Export → Generate new API token.</p>';
+  const m=c.metrics||{},g=(n,k)=>(m[n]||{})[k];
+  const hist=D.history.filter(h=>h.clarity);
+  return '<div class="kpis">'+[['Сессии за сутки',g('Traffic','totalSessionCount')],['Средняя глубина скролла',g('ScrollDepth','averageScrollDepth'),'%'],['Активное время, с',g('EngagementTime','activeTime')],
+    ['Сессии с rage-кликами',g('RageClickCount','sessionsWithMetricPercentage'),'%'],['Сессии с dead-кликами',g('DeadClickCount','sessionsWithMetricPercentage'),'%'],['Быстрые возвраты',g('QuickbackClick','sessionsWithMetricPercentage'),'%']]
+    .map(([l,v,s])=>'<div class="kpi"><span>'+l+'</span><b>'+fmt(v)+(v!=null&&s?s:'')+'</b></div>').join('')+'</div>'+
+    (hist.length>1?'<p class="small mute">История накоплена за '+hist.length+' дн.</p>':'<p class="small mute">Clarity отдаёт данные только за последние сутки, поэтому история копится с каждым ежедневным запуском.</p>')+
+    '<h3 style="margin:14px 0 6px">Страницы с проблемными кликами</h3>'+table([{h:'Страница',f:r=>link(r.url)},{h:'Rage',k:'RageClickCount',n:1},{h:'Dead',k:'DeadClickCount',n:1},{h:'Quickback',k:'QuickbackClick',n:1}],c.problem_pages,'Проблемных страниц не найдено');
+}
+
+/* ---------- Keywords ---------- */
+function renderKeywords(){
+  const el=$('#v-keywords');
+  el.innerHTML='<div class="grid"><div class="p s12"><h2>Исследование ключевого слова</h2><p class="lede">Объём, сложность, интент, тренд за 12 месяцев, связанные запросы, вопросы из «Похожие вопросы», топ-10 Google и наша текущая позиция. Около минуты, ~$0.05 DataForSEO.</p>'+
+    '<form class="row" id="kwForm"><input id="kwIn" placeholder="например, ai agent development" required maxlength="120" aria-label="Ключевое слово"><select id="kwLoc" aria-label="Страна">'+Object.entries(LOC).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button class="btn pri" id="kwBtn">Исследовать</button></form>'+
+    (D.kwIndex.length?'<p class="small mute" style="margin:14px 0 6px">Прошлые запросы</p><div class="hist" id="kwHist">'+D.kwIndex.slice(0,30).map(k=>'<button data-id="'+esc(k.id)+'">'+esc(k.keyword)+' <span class="mute">'+fmt(k.volume)+'</span></button>').join('')+'</div>':'')+
+    '</div><div class="s12" id="kwOut"></div></div>';
+  $('#kwForm').addEventListener('submit',async e=>{e.preventDefault();const kw=$('#kwIn').value.trim();if(!kw)return;const id=rid();const b=$('#kwBtn');b.disabled=true;
+    try{await dispatch('seo-keyword.yml',{keyword:kw,location:$('#kwLoc').value,request_id:id});await watch('seo-keyword.yml',id,'Ключ «'+kw+'»');D.kw=await readJSON('keywords/'+id+'.json');D.kwIndex=await readJSON('keywords/index.json')||D.kwIndex;status('');renderKeywords()}
+    catch(err){status(err.message,1)}finally{b.disabled=false}});
+  const hb=$('#kwHist');if(hb)hb.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;status('Загружаю…');try{D.kw=await readJSON('keywords/'+b.dataset.id+'.json');status('');showKw()}catch(err){status(err.message,1)}});
+  showKw();
+}
+function showKw(){
+  const o=$('#kwOut'),k=D.kw;if(!k){o.innerHTML='';return}
+  const s=k.seed||{},i=k.insight||{},serp=k.serp||{};
+  let h='<div class="grid"><div class="p s12"><h2>«'+esc(k.keyword)+'» — '+esc(k.country)+'</h2><p class="lede">Собрано '+esc((k.generated_at||'').slice(0,16).replace('T',' '))+' UTC</p>'+errs(k.errors)+
+    '<div class="kpis"><div class="kpi"><span>Запросов в месяц</span><b>'+fmt(s.volume)+'</b></div><div class="kpi"><span>Сложность (KD)</span><b>'+fmt(s.kd)+'</b></div><div class="kpi"><span>CPC</span><b>'+(s.cpc!=null?'$'+s.cpc:'—')+'</b></div><div class="kpi"><span>Конкуренция в рекламе</span><b>'+fmt(s.competition)+'</b></div><div class="kpi"><span>Интент</span><b style="font-size:20px">'+intent(s.intent)+'</b></div><div class="kpi"><span>Тренд 12 мес</span><b>'+(spark((s.trend||[]).map(t=>t.v))||'—')+'</b></div></div></div>';
+  if(i.intent)h+='<div class="p s7"><h3>Что ищет человек</h3><p>'+esc(i.intent)+'</p><h3>Кто в выдаче</h3><p>'+esc(i.serp_reading)+'</p>'+(i.priority?'<p><span class="chip">приоритет: '+esc(i.priority)+'</span> '+esc(i.priority_reason)+'</p>':'')+'</div>';
+  if(i.content_idea)h+='<div class="p s5"><h3>Идея контента</h3><p><b>'+esc(i.content_idea.title)+'</b><br><span class="mute">'+esc(i.content_idea.format)+' · '+esc(i.content_idea.angle)+'</span></p><ul>'+(i.content_idea.h2||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  h+='<div class="p s12"><h3>Наш сайт по этому запросу (Search Console, 28 дней)</h3>'+table([{h:'Запрос',f:r=>esc(r.query)},{h:'Страница',f:r=>link(r.page)},{h:'Позиция',k:'position',n:1},{h:'Показы',k:'impressions',n:1},{h:'Клики',k:'clicks',n:1}],k.ours,'chisw.com пока не показывается по этому запросу')+'</div>';
+  if(i.clusters&&i.clusters.length)h+='<div class="p s12"><h3>Группы связанных запросов</h3><div class="cards">'+i.clusters.map(c=>'<div class="card"><h3>'+esc(c.name)+'</h3>'+intent(c.intent)+'<p class="small">'+(c.keywords||[]).map(esc).join(', ')+'</p></div>').join('')+'</div></div>';
+  h+='<div class="p s7"><h3>Связанные запросы</h3>'+table([{h:'Запрос',f:r=>esc(r.keyword)},{h:'Объём',k:'volume',n:1},{h:'KD',k:'kd',n:1},{h:'Интент',f:r=>intent(r.intent)}],(k.related||[]).slice(0,40))+'</div>';
+  h+='<div class="p s5"><h3>Топ-10 Google</h3>'+table([{h:'#',k:'pos',n:1},{h:'Сайт',f:r=>link(r.url)}],serp.organic)+(serp.paa&&serp.paa.length?'<h3 style="margin-top:14px">Похожие вопросы</h3><ul>'+serp.paa.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':'')+'</div></div>';
+  o.innerHTML=h;
+}
+
+/* ---------- Competitors ---------- */
+function renderCompetitors(){
+  const el=$('#v-competitors'),L=D.latest||{},C=L.competitors||{};
+  const np=C.new_pages||{},themes=C.themes||[];
+  let h='<div class="grid"><div class="p s12"><h2>Темы, которые сейчас публикуют конкуренты</h2><p class="lede">Ежедневно: '+(C.tracked||[]).length+' доменов, новые и обновлённые страницы из sitemap за 14 дней, группировка Claude.</p>'+
+    (themes.length?'<div class="cards">'+themes.map(t=>'<div class="card"><h3>'+esc(t.theme)+' <span class="chip">'+fmt(t.count)+'</span></h3><p class="small">'+esc(t.summary)+'</p><p class="small mute">'+(t.domains||[]).map(esc).join(', ')+'</p>'+(t.chi_action?'<p class="small"><b>Нам:</b> '+esc(t.chi_action)+'</p>':'')+'</div>').join('')+'</div>':'<p class="empty">Тем пока нет</p>')+'</div>';
+  h+='<div class="p s12"><h2>Анализ одного конкурента</h2><p class="lede">Кластеры тем, по которым домен ранжируется, ключи, где он в топ-10, а мы нет, разделы сайта и свежие страницы. 1–3 минуты, ~$0.15 DataForSEO.</p>'+
+    '<form class="row" id="cForm"><input id="cIn" list="cList" placeholder="epam.com" required maxlength="80" aria-label="Домен конкурента"><datalist id="cList">'+(C.tracked||[]).map(d=>'<option value="'+esc(d)+'">').join('')+'</datalist><button class="btn pri" id="cBtn">Анализировать</button></form>'+
+    (D.compIndex.length?'<p class="small mute" style="margin:14px 0 6px">Прошлые анализы</p><div class="hist" id="cHist">'+D.compIndex.slice(0,30).map(c=>'<button data-id="'+esc(c.id)+'">'+esc(c.domain)+' <span class="mute">'+esc(c.date)+'</span></button>').join('')+'</div>':'')+'</div><div class="s12" id="cOut"></div>';
+  const doms=Object.keys(np);
+  h+='<div class="p s12"><h3>Новые страницы конкурентов</h3>'+(doms.length?table([{h:'Дата',k:'date'},{h:'Домен',k:'d'},{h:'Страница',f:r=>link(r.url)}],doms.flatMap(d=>np[d].map(p=>({...p,d}))).sort((a,b)=>a.date<b.date?1:-1).slice(0,80)):'<p class="empty">Новых страниц не найдено</p>')+'</div></div>';
+  el.innerHTML=h;
+  $('#cForm').addEventListener('submit',async e=>{e.preventDefault();const d=$('#cIn').value.trim();if(!d)return;const id=rid();const b=$('#cBtn');b.disabled=true;
+    try{await dispatch('seo-competitor.yml',{domain:d,request_id:id});await watch('seo-competitor.yml',id,'Конкурент '+d);D.comp=await readJSON('competitors/'+id+'.json');D.compIndex=await readJSON('competitors/index.json')||D.compIndex;status('');renderCompetitors()}
+    catch(err){status(err.message,1)}finally{b.disabled=false}});
+  const hb=$('#cHist');if(hb)hb.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;status('Загружаю…');try{D.comp=await readJSON('competitors/'+b.dataset.id+'.json');status('');showComp()}catch(err){status(err.message,1)}});
+  showComp();
+}
+function showComp(){
+  const o=$('#cOut'),c=D.comp;if(!c){o.innerHTML='';return}
+  const v=c.visibility||{},i=c.insight||{},sec=(c.sections||{}).sub||[];const smax=Math.max(1,...sec.map(s=>s.pages));
+  let h='<div class="grid"><div class="p s12"><h2>'+esc(c.domain)+'</h2><p class="lede">'+esc(i.summary||'')+'</p>'+errs(c.errors)+
+    '<div class="kpis"><div class="kpi"><span>Ключей в топ-20 (США)</span><b>'+fmt(v.total)+'</b></div><div class="kpi"><span>Позиции 1–3</span><b>'+fmt(v.pos_1_3)+'</b></div><div class="kpi"><span>Позиции 4–10</span><b>'+fmt(v.pos_4_10)+'</b></div><div class="kpi"><span>Оценка трафика/мес</span><b>'+fmt(v.etv)+'</b></div><div class="kpi"><span>Страниц в sitemap</span><b>'+fmt(c.sitemap_pages)+'</b></div><div class="kpi"><span>Ключей-разрывов</span><b>'+fmt((c.gap||[]).length)+'</b></div></div></div>';
+  if(i.clusters)h+='<div class="p s12"><h3>Тематические кластеры</h3><div class="cards">'+i.clusters.map(k=>'<div class="card"><h3>'+esc(k.name)+'</h3><p class="small">'+intent(k.intent)+' · <b>'+fmt(k.volume)+'</b> запросов/мес'+(k.gap_keywords&&k.gap_keywords.length?' · <span class="down">'+k.gap_keywords.length+' разрыв</span>':'')+'</p><p class="small">'+(k.keywords||[]).map(esc).join(', ')+'</p><p class="small mute">'+esc(k.note)+'</p></div>').join('')+'</div></div>';
+  if(i.chi_moves)h+='<div class="p s12"><h3>Что делать CHI</h3><ul>'+i.chi_moves.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(i.recent_focus?'<p class="mute">'+esc(i.recent_focus)+'</p>':'')+'</div>';
+  h+='<div class="p s7"><h3>Разрыв: они в топ-10, нас нет в топ-20</h3>'+table([{h:'Запрос',f:r=>esc(r.keyword)},{h:'Объём',k:'volume',n:1},{h:'Их поз.',k:'pos',n:1},{h:'Наша',n:1,f:r=>r.our_pos?fmt(r.our_pos):'—'}],(c.gap||[]).slice(0,40),'Разрывов не найдено')+'</div>';
+  h+='<div class="p s5"><h3>Разделы сайта</h3>'+(sec.length?sec.slice(0,18).map(s=>'<div style="margin:0 0 8px"><div class="row" style="justify-content:space-between"><span class="small">/'+esc(s.section)+'</span><span class="small">'+fmt(s.pages)+'</span></div><div class="bar" style="width:'+(s.pages/smax*100)+'%"></div></div>').join(''):'<p class="empty">Sitemap не найден</p>')+'</div>';
+  h+='<div class="p s12"><h3>Свежие страницы (60 дней)</h3>'+table([{h:'Дата',k:'date'},{h:'Страница',f:r=>link(r.url)}],c.recent_pages)+'</div></div>';
+  o.innerHTML=h;
+}
+
+/* ---------- Report ---------- */
+function reportMd(){
+  const L=D.latest;if(!L)return '';const g=L.gsc||{},a=L.ga4||{},p=L.period||{},gt=(g.totals||{}).all,at=(a.totals||{});
+  const pc=(c,v)=>v?((c-v)/v*100>0?'+':'')+Math.round((c-v)/v*1000)/10+'%':'—';
+  let m='# SEO-отчёт chisw.com\n\nПериод: '+p.start+' — '+p.end+' (сравнение с '+p.prev_start+' — '+p.prev_end+')\n\n## Ключевые показатели\n\n| Показатель | Сейчас | Было | Изменение |\n|---|---:|---:|---:|\n';
+  if(gt)m+='| Клики из Google | '+gt.cur.clicks+' | '+gt.prev.clicks+' | '+pc(gt.cur.clicks,gt.prev.clicks)+' |\n| Показы | '+gt.cur.impressions+' | '+gt.prev.impressions+' | '+pc(gt.cur.impressions,gt.prev.impressions)+' |\n| CTR | '+gt.cur.ctr+'% | '+gt.prev.ctr+'% | |\n| Средняя позиция | '+gt.cur.position+' | '+gt.prev.position+' | |\n';
+  if(at.cur)m+='| Сессии GA4 | '+at.cur.sessions+' | '+at.prev.sessions+' | '+pc(at.cur.sessions,at.prev.sessions)+' |\n| Вовлечённость | '+at.cur.engagementRate+'% | '+at.prev.engagementRate+'% | |\n'+(a.has_key_events?'| Ключевые события | '+at.cur.keyEvents+' | '+at.prev.keyEvents+' | '+pc(at.cur.keyEvents,at.prev.keyEvents)+' |\n':'');
+  m+='\n## Главное\n\n'+(L.recommendations||[]).map(r=>'- **'+r.area+': '+r.title+'** — '+r.detail).join('\n')+'\n';
+  m+='\n## Движение запросов (США)\n\nРост позиций:\n'+(g.movers_up||[]).slice(0,8).map(q=>'- '+q.query+': '+q.prev_position+' → '+q.position).join('\n')+'\n\nПадение позиций:\n'+(g.movers_down||[]).slice(0,8).map(q=>'- '+q.query+': '+q.prev_position+' → '+q.position).join('\n')+'\n\nНовые запросы:\n'+(g.new||[]).slice(0,10).map(q=>'- '+q.query+' ('+q.impressions+' показов, поз. '+q.position+')').join('\n')+'\n';
+  m+='\n## Лучшие страницы\n\n'+(g.top_pages||[]).slice(0,10).map(r=>'- '+r.page+' — '+r.clicks+' кликов ('+(r.clicks_change==null?'новая':(r.clicks_change>0?'+':'')+r.clicks_change+'%')+')').join('\n')+'\n';
+  m+='\n## Конкуренты\n\n'+((L.competitors||{}).themes||[]).map(t=>'- **'+t.theme+'** ('+t.count+'): '+t.summary+(t.chi_action?' Нам: '+t.chi_action:'')).join('\n')+'\n';
+  m+='\n## Анализ Claude\n\n'+(L.analysis||'—')+'\n';
+  return m;
+}
+function csv(){
+  const g=(D.latest||{}).gsc||{};const rows=[['type','query_or_page','clicks','impressions','ctr','position']];
+  for(const k of ['top_queries','striking_distance','new','growing','movers_up','movers_down'])for(const r of g[k]||[])rows.push([k,r.query,r.clicks,r.impressions,r.ctr,r.position]);
+  for(const r of g.top_pages||[])rows.push(['page',r.page,r.clicks,r.impressions,r.ctr,r.position]);
+  return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+}
+function save(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function renderReport(){
+  const el=$('#v-report');if(!D.latest){el.innerHTML='<div class="p empty">Сначала обновите данные.</div>';return}
+  const hist=D.history.slice(-90);
+  el.innerHTML='<div class="grid"><div class="p s12"><h2>Отчёт за период</h2><p class="lede">Готовый текст для отчёта руководителю: показатели с изменениями, главное, запросы, страницы, конкуренты, анализ.</p><div class="row">'+
+    '<button class="btn pri" id="rCopy">Скопировать Markdown</button><button class="btn" id="rMd">Скачать .md</button><button class="btn" id="rCsv">Скачать CSV запросов</button><button class="btn" id="rPrint">Печать / PDF</button><button class="btn" id="rNotion">Собрать и отправить в Notion</button></div></div>'+
+    '<div class="p s12"><h3>История ежедневных снимков</h3><p class="lede">Клики из Google за 28 дней на дату снимка ('+hist.length+' снимков).</p><div class="fig" id="chHist" style="min-height:200px"><svg></svg></div></div>'+
+    '<div class="p s12 md" id="rBody"></div></div>';
+  $('#rBody').innerHTML=md(reportMd().replace(/^\|.*\|$/gm,l=>/---|Показатель \|/.test(l)?'':'- '+l.split('|').filter(Boolean).map(s=>s.trim()).join(' · ')));
+  if(hist.length>1)lineChart($('#chHist'),[{c:'var(--acc)',v:hist.map(h=>(h.gsc||{}).clicks||0),d:hist.map(h=>h.date)}]);
+  $('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(reportMd());status('Отчёт скопирован')}catch{status('Браузер не дал скопировать — используйте «Скачать .md»',1)}};
+  $('#rMd').onclick=()=>save('seo-report-'+D.latest.period.end+'.md',reportMd(),'text/markdown');
+  $('#rCsv').onclick=()=>save('seo-queries-'+D.latest.period.end+'.csv',csv(),'text/csv');
+  $('#rPrint').onclick=()=>window.print();
+  $('#rNotion').onclick=()=>refresh(true);
+}
+
+/* ---------- app ---------- */
+const views={overview:renderOverview,keywords:renderKeywords,competitors:renderCompetitors,report:renderReport};
+function route(){const v=(location.hash.slice(1)in views)?location.hash.slice(1):'overview';
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.getAttribute('href')==='#'+v?'page':'false'));views[v]()}
+async function load(){
+  if(!cfg.token){openSettings();return}
+  status('Загружаю данные из GitHub…');
+  try{
+    const [l,h,k,c]=await Promise.all([readJSON('latest.json'),readJSON('history.json'),readJSON('keywords/index.json'),readJSON('competitors/index.json')]);
+    Object.assign(D,{latest:l,history:h||[],kwIndex:k||[],compIndex:c||[]});
+    $('#stamp').textContent=l?'Обновлено '+new Date(l.generated_at).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})+(l.notion_url?' · отчёт в Notion':''):'Данных ещё нет';
+    status('');route();
+  }catch(e){status(e.message,1);route()}
+}
+async function refresh(notion){
+  const b=$('#refresh');b.disabled=true;const id=rid();
+  try{await dispatch('seo-daily.yml',{request_id:id,notion:!!notion});await watch('seo-daily.yml',id,notion?'Сбор данных и отчёт в Notion':'Сбор данных');await load();status('Готово — данные обновлены')}
+  catch(e){status(e.message,1)}finally{b.disabled=false}
+}
+function openSettings(){$('#fRepo').value=cfg.repo;$('#fBranch').value=cfg.branch;$('#fToken').value=cfg.token;$('#settings').showModal()}
+$('#openSettings').addEventListener('click',openSettings);
+$('#refresh').addEventListener('click',()=>{if(!cfg.token)return openSettings();refresh(false)});
+$('#settings').addEventListener('close',()=>{const v=$('#settings').returnValue;
+  if(v==='save'){cfg={repo:$('#fRepo').value.trim(),branch:$('#fBranch').value.trim()||'main',token:$('#fToken').value.trim()};store.set('cfg',cfg);load()}
+  if(v==='forget'){cfg.token='';store.set('cfg',cfg);status('Токен удалён из этого браузера')}});
+/* Link with key: https://…/#k=<token>. The part after # is never sent to any server; it is saved in this browser and removed from the address bar. */
+{const m=location.hash.match(/(?:^#|&)k=([^&]+)/);if(m){cfg.token=decodeURIComponent(m[1]);store.set('cfg',cfg);history.replaceState(null,'',location.pathname+location.search+'#overview')}}
+$('#shareLink').addEventListener('click',async()=>{const t=$('#fToken').value.trim()||cfg.token;if(!t)return;const u=location.href.split('#')[0]+'#k='+encodeURIComponent(t);
+  try{await navigator.clipboard.writeText(u);$('#shareOut').textContent='Ссылка скопирована. Любой, у кого она есть, видит дашборд — передавайте только своим.'}catch{$('#shareOut').textContent=u}});
+addEventListener('hashchange',route);
+route();load();
+}
+</script>
+</body>
+</html>
