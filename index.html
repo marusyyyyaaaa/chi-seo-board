@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>SEO-монітор chisw.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem('seo.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 /* VOICE: calm product UI — clear numbers, short labels, nothing decorative that isn't data.
@@ -15,22 +15,24 @@
    COLOUR and TYPE: warm paper / near-black, sage #5f7f4e, amber #e0832b, blush #d9968f, stone #bdb4a3; Geist + Geist Mono.
    LAYOUT: one 1240px column, 12-col grid of flat cards with hairline borders; stacks under 760px. */
 :root{color-scheme:light dark;
---bg:light-dark(#eeede8,#0b0d0c);--card:light-dark(rgb(255 255 255/.58),rgb(255 255 255/.045));--sub:light-dark(rgb(255 255 255/.45),rgb(255 255 255/.04));--glass-b:light-dark(rgb(255 255 255/.75),rgb(255 255 255/.09));--glass-hi:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.06));--ink:light-dark(#1c1c1a,#eeede8);--mute:light-dark(#77756d,#8f8d85);
---line:light-dark(rgb(30 40 30/.09),rgb(255 255 255/.09));--sage:light-dark(#5f7f4e,#a3c08f);--amber:light-dark(#d9772a,#f0a35c);--blush:light-dark(#cf8a83,#e7aaa3);--stone:light-dark(#b9af9c,#cfc6b4);
---good:light-dark(#3f7a2f,#94d27e);--bad:light-dark(#c0502a,#f2916d);--btn:light-dark(#1c1c1a,#eeede8);--btnink:light-dark(#fff,#111);
---t1:light-dark(rgb(214 232 200/.62),rgb(163 192 143/.12));--t2:light-dark(rgb(253 222 194/.62),rgb(240 163 92/.12));--t3:light-dark(rgb(248 214 208/.62),rgb(231 170 163/.12));--t4:light-dark(rgb(208 226 242/.62),rgb(150 185 215/.12));--t5:light-dark(rgb(236 226 206/.62),rgb(207 198 180/.1));--t6:light-dark(rgb(227 215 245/.62),rgb(185 165 220/.12));
---sky:light-dark(#4b79a3,#9cc2e4);--lilac:light-dark(#7a5fa8,#c3b0e6);--deep:light-dark(rgb(28 42 32/.88),rgb(22 34 26/.7));
---sh:light-dark(0 1px 0 rgb(255 255 255/.9) inset,0 18px 40px -22px rgb(40 50 35/.28),0 2px 8px -2px rgb(40 50 35/.08),0 1px 0 rgb(255 255 255/.06) inset,0 24px 48px -24px rgb(0 0 0/.7));--sh2:light-dark(0 12px 32px -16px rgb(0 0 0/.18),0 12px 32px -16px rgb(0 0 0/.6))}
+--bg:light-dark(#eeece3,#0f100c);--card:light-dark(rgb(255 255 255/.62),rgb(255 255 255/.045));--sub:light-dark(rgb(255 255 255/.5),rgb(255 255 255/.04));--glass-b:light-dark(rgb(255 255 255/.8),rgb(255 255 255/.08));--glass-hi:light-dark(rgb(255 255 255/.95),rgb(255 255 255/.05));
+--ink:light-dark(#16170f,#f1efe4);--mute:light-dark(#73705f,#9c9a88);--line:light-dark(rgb(40 40 20/.1),rgb(255 255 255/.09));
+--khaki:light-dark(#5d6333,#c8c58a);--khaki2:light-dark(#8f8f5a,#9e9b66);--pink:#ff4f8e;--pink2:light-dark(#ff9cc0,#ff86b2);
+--sage:var(--khaki);--amber:var(--pink);--blush:var(--pink2);--sky:var(--khaki2);--lilac:light-dark(#3b3d26,#e6e3c6);--stone:light-dark(#c9c5a6,#5d5b49);
+--good:light-dark(#4d6b1f,#b9d77a);--bad:light-dark(#e0306f,#ff7aa8);--btn:light-dark(#16170f,#f1efe4);--btnink:light-dark(#f1efe4,#16170f);
+--t1:light-dark(rgb(228 225 196/.7),rgb(200 197 138/.1));--t2:light-dark(rgb(255 225 236/.72),rgb(255 79 142/.1));--t3:var(--t2);--t4:var(--card);--t5:var(--t1);--t6:var(--card);
+--deep:light-dark(rgb(33 37 20/.93),rgb(28 31 18/.8));
+--shc:light-dark(rgb(40 45 15/.32),rgb(0 0 0/.65));--sh:0 1px 0 var(--glass-hi) inset,0 22px 44px -26px var(--shc),0 2px 6px -2px var(--shc);--sh2:0 24px 60px -20px rgb(0 0 0/.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(900px 600px at 8% -5%,light-dark(rgb(178 208 160/.55),rgb(95 127 78/.22)),transparent 70%),radial-gradient(800px 560px at 96% 8%,light-dark(rgb(250 196 150/.5),rgb(217 119 42/.16)),transparent 70%),radial-gradient(900px 700px at 70% 75%,light-dark(rgb(196 214 238/.55),rgb(75 121 163/.16)),transparent 70%),radial-gradient(700px 600px at 12% 85%,light-dark(rgb(240 196 190/.5),rgb(207 138 131/.13)),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance;letter-spacing:-.015em;font-weight:600}
+body{margin:0;background:radial-gradient(1000px 700px at 0% -10%,light-dark(rgb(196 192 130/.55),rgb(120 125 60/.22)),transparent 70%),radial-gradient(900px 650px at 100% 0%,light-dark(rgb(255 150 190/.42),rgb(255 79 142/.14)),transparent 70%),radial-gradient(900px 700px at 60% 100%,light-dark(rgb(210 206 160/.45),rgb(90 95 45/.18)),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.01em;font-weight:700;font-family:Archivo,Geist,sans-serif;font-stretch:112%}
 h2{font-size:19px}h3{font-size:15px}
 a{color:inherit}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .btn{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--glass-b);background:var(--card);box-shadow:0 1px 0 var(--glass-hi) inset,0 4px 12px -6px rgb(30 40 30/.2);cursor:pointer;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}
 .btn:hover{border-color:var(--mute)}
-.btn.pri{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.btn.pri{background:var(--pink);color:#16170f;border-color:var(--pink);font-weight:700;box-shadow:0 8px 22px -10px rgb(255 79 142/.7)}
 .btn.pri:hover{opacity:.9}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.pill:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
@@ -51,7 +53,7 @@ textarea{padding:10px 13px;min-height:84px;resize:vertical;width:100%}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tab{flex:none;color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500;font-size:14px}
 .tab:hover{color:var(--ink)}
-.tab[aria-current=page]{color:var(--ink);background:var(--card);box-shadow:var(--sh),0 0 0 1px var(--line)}
+.tab[aria-current=page]{color:#16170f;background:var(--pink);font-weight:700}
 .acts{display:flex;gap:8px;margin-left:auto;align-items:center}
 .btn.ico{width:40px;padding:0;justify-content:center}
 .stamp{font:400 12px "Geist Mono",monospace;color:var(--mute);white-space:nowrap}
@@ -88,6 +90,7 @@ main{max-width:1240px;margin:auto;padding:22px max(3vw,14px) 72px}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .p{background:var(--card);border:1px solid var(--glass-b);border-radius:22px;padding:22px 24px;box-shadow:var(--sh);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35)}
 .p.t1{background:var(--t1)}.p.t2{background:var(--t2)}.p.t3{background:var(--t3)}.p.t4{background:var(--t4)}.p.t5{background:var(--t5)}.p.t6{background:var(--t6)}
+.p.dk h2,.p.dk h1{color:#f1efe4}.p.dk .kpi b{color:#f1efe4}.p.dk .kpi:first-child{background:var(--pink)!important;border-color:var(--pink)}.p.dk .kpi:first-child *{color:#16170f!important}.p.dk .kpi:first-child span::before{background:#16170f}
 .p.dk{background:var(--deep);border-color:rgb(255 255 255/.1);--glass-b:rgb(255 255 255/.1);--glass-hi:rgb(255 255 255/.07);color:#eef2ea;--ink:#eef2ea;--mute:#a9b5a6;--line:rgb(255 255 255/.12);--card:rgb(255 255 255/.06);--sub:rgb(255 255 255/.06);--good:#a6d98f;--bad:#f4a585;--btn:#eef2ea;--btnink:#1d2a21}
 .p.t1 td,.p.t2 td,.p.t3 td,.p.t4 td,.p.t5 td,.p.t6 td{border-color:rgb(0 0 0/.07)}tbody tr:hover td{background:transparent}
 .s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}
@@ -96,12 +99,12 @@ main{max-width:1240px;margin:auto;padding:22px max(3vw,14px) 72px}
 .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:14px}
 .hd p{margin:0;flex-basis:100%;color:var(--mute);font-size:14px}
 .hero{display:block}
-.hero h1{font-size:clamp(26px,3.3vw,38px);font-weight:600;letter-spacing:-.03em}
+.hero h1{font-size:clamp(30px,4.4vw,56px);font-weight:900;letter-spacing:-.02em;line-height:1}.hero h1 em{font-style:normal;color:var(--pink)}
 .hero .lede{color:var(--mute);margin:10px 0 18px;max-width:70ch}
 .peb{width:100%;max-width:180px;justify-self:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.peb{display:none}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.kpi{background:var(--t1);padding:14px 16px;border-radius:16px;border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset,0 8px 18px -12px rgb(30 40 30/.25)}.kpi:nth-child(6n+2){background:var(--t2)}.kpi:nth-child(6n+3){background:var(--t3)}.kpi:nth-child(6n+4){background:var(--t4)}.kpi:nth-child(6n+5){background:var(--t5)}.kpi:nth-child(6n+6){background:var(--t6)}
+.kpi{background:var(--sub);padding:14px 16px;border-radius:16px;border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset,0 8px 18px -12px rgb(30 40 30/.25)}
 .dk .kpi{background:rgb(255 255 255/.07)!important}
 .kpi span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute)}
 .kpi span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);flex:none}
@@ -130,7 +133,7 @@ td a:hover{border-color:var(--ink)}
 .tag.commercial::before,.tag.transactional::before{background:var(--amber)}.tag.informational::before{background:var(--sage)}.tag.navigational::before{background:var(--blush)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .recs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.recs li{padding:14px 16px 14px 36px;border-radius:16px;background:var(--t5);position:relative;border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset,0 10px 22px -16px rgb(30 40 30/.3);display:flex;flex-direction:column;gap:4px}.recs li.alert{background:var(--t2)}.recs li.todo{background:var(--t3)}.recs li.good{background:var(--t1)}
+.recs li{padding:14px 16px 14px 36px;border-radius:16px;background:var(--sub);position:relative;border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset,0 10px 22px -16px rgb(30 40 30/.3);display:flex;flex-direction:column;gap:4px}.recs li.alert{background:var(--t2)}
 .recs li::before{content:"";position:absolute;left:14px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--stone)}
 .recs li.alert::before{background:var(--amber)}.recs li.good::before{background:var(--sage)}.recs li.todo::before{background:var(--blush)}
 .recs b{display:block;font-weight:600;font-size:14px;margin-bottom:2px}.recs span{font-size:13.5px;color:var(--mute);overflow-wrap:anywhere}
@@ -141,10 +144,10 @@ td a:hover{border-color:var(--ink)}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .pill{min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:500;color:var(--mute)}
 .pill:hover{color:var(--ink)}
-.pill[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.pill[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#16170f;font-weight:600}
 .pill .mute{opacity:.75}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.card{padding:17px;border-radius:18px;background:var(--t1);border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset,0 12px 26px -18px rgb(30 40 30/.3);display:flex;flex-direction:column;gap:8px}.card:nth-child(6n+2){background:var(--t2)}.card:nth-child(6n+3){background:var(--t3)}.card:nth-child(6n+4){background:var(--t4)}.card:nth-child(6n+5){background:var(--t5)}.card:nth-child(6n+6){background:var(--t6)}
+.card{padding:17px;border-radius:18px;background:var(--sub);border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset,0 12px 26px -18px rgb(30 40 30/.3);display:flex;flex-direction:column;gap:8px}
 .card .tag,.card .pill{background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.06));border-color:transparent}
 .card h3{font-size:15px}.card p{margin:0;font-size:13.5px}
 .card .pill{min-height:28px;padding:4px 10px;border-radius:10px;font-size:12.5px;text-align:left;line-height:1.35;max-width:100%;overflow-wrap:anywhere;white-space:normal}
@@ -154,18 +157,18 @@ td a:hover{border-color:var(--ink)}
 .form label{display:grid;gap:5px;font-size:13px;font-weight:500;color:var(--mute)}
 .form .full{grid-column:1/-1}
 @media(max-width:700px){.form{grid-template-columns:1fr}}
-.heat{display:inline-flex;gap:3px}.heat i{width:7px;height:7px;border-radius:50%;background:var(--line)}.heat i.on{background:var(--amber)}
+.heat{display:inline-flex;gap:3px}.heat i{width:7px;height:7px;border-radius:50%;background:var(--line)}.heat i.on{background:var(--pink)}
 .list{list-style:none;margin:0;padding:0}
 .list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .list li:last-child{border-bottom:0}
 .list a{text-decoration:none}.list a:hover{text-decoration:underline}
-.box{border-radius:16px;padding:14px 16px;background:var(--t5);border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset}.kv .box:nth-child(1){background:var(--t1)}.kv .box:nth-child(2){background:var(--t2)}.kv .box:nth-child(3){background:var(--t3)}
-.struct{display:grid;gap:12px}.h2b{padding:16px 18px;border-radius:16px;background:var(--t1);border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset}.h2b:nth-child(6n+2){background:var(--t2)}.h2b:nth-child(6n+3){background:var(--t3)}.h2b:nth-child(6n+4){background:var(--t4)}.h2b:nth-child(6n+5){background:var(--t5)}.h2b:nth-child(6n+6){background:var(--t6)}
+.box{border-radius:16px;padding:14px 16px;background:var(--t5);border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset}.kv .box{background:var(--sub)}
+.struct{display:grid;gap:12px}.h2b{padding:16px 18px;border-radius:16px;background:var(--sub);border-left:4px solid var(--khaki)!important;border:1px solid var(--glass-b);box-shadow:0 1px 0 var(--glass-hi) inset}
 .h2b h3{font-size:15px}.h2b .ctx{font-size:13.5px;color:var(--mute);margin:6px 0;overflow-wrap:anywhere}
 .h2b ul{margin:6px 0;padding-left:18px;font-size:14px}
 .cta{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06));font-size:13.5px}
 .seg{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 7px;border-radius:7px;font:600 12px 'Geist Mono',monospace;color:#fff;background:var(--sage)}.seg.s1B{background:var(--sky)}.seg.s1C{background:var(--amber)}
-.prio{font:600 11px 'Geist Mono',monospace;padding:2px 7px;border-radius:6px;background:var(--deep);color:#eef2ea}.prio.p2{background:var(--amber);color:#fff}.prio.p3{background:var(--stone);color:#1c1c1a}
+.prio{font:700 11px 'Geist Mono',monospace;padding:2px 7px;border-radius:6px;background:var(--pink);color:#16170f}.prio.p2{background:var(--khaki);color:#f1efe4}.prio.p3{background:var(--stone);color:#1c1c1a}
 .quote{margin:6px 0;padding:8px 12px;border-radius:10px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06));font-size:13.5px}
 .note{color:var(--amber);font-size:13px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -351,8 +354,8 @@ function renderOverview(){
     let v2,label;
     if(ch){const cs=(a.channel_series||{})[ch];if(!cs){status('Динаміка по каналах з’явиться після наступного оновлення даних');return}v2=d.map(x=>cs[x]||0);label='Сесії: '+ch}
     else{const gm=new Map((a.series||[]).map(s=>[s.date,s.sessions]));v2=d.map(x=>gm.get(x)||0);label='Сесії GA4 (усі)'}
-    lineChart($('#chMain'),[{c:'var(--sage)',v:gs.map(s=>s.clicks),d},{c:'var(--'+(col||'amber')+')',v:v2,d}],gs.findIndex(s=>s.date>=pr.start));
-    $('#chLeg').innerHTML='<span><b style="background:var(--sage)"></b>Кліки з Google (усі країни)</span><span><b style="background:var(--'+(col||'amber')+')"></b>'+esc(label)+'</span><span>кожна лінія у власному масштабі</span>';
+    lineChart($('#chMain'),[{c:'var(--khaki)',v:gs.map(s=>s.clicks),d},{c:'var(--'+(col||'pink')+')',v:v2,d}],gs.findIndex(s=>s.date>=pr.start));
+    $('#chLeg').innerHTML='<span><b style="background:var(--khaki)"></b>Кліки з Google (усі країни)</span><span><b style="background:var(--'+(col||'pink')+')"></b>'+esc(label)+'</span><span>кожна лінія у власному масштабі</span>';
   };
   drawMain(null);
   const cl=$('#chList');if(cl)cl.addEventListener('click',e=>{const b=e.target.closest('.chrow');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
@@ -365,7 +368,7 @@ function renderOverview(){
 function headline(L,t0){
   const t=t0||((L.gsc||{}).totals||{}).all;if(!t||!t.prev.clicks)return 'Зведення по chisw.com';
   const d=Math.round((t.cur.clicks-t.prev.clicks)/t.prev.clicks*100);
-  return d===0?'Органічний трафік на рівні минулого періоду':'Кліки з Google '+(d>0?'зросли на ':'знизилися на ')+Math.abs(d)+'% за 28 днів';
+  return d===0?'Органічний трафік на рівні минулого періоду':'Кліки з Google '+(d>0?'зросли на ':'знизилися на ')+'<em>'+Math.abs(d)+'%</em> за 28 днів';
 }
 function recs(r){if(!r||!r.length)return '<p class="empty">Термінових задач немає</p>';const sent=new Map((D.notion||[]).map(t=>[t.title,t.url]));
   return '<ul class="recs" id="recList">'+r.map((x,i)=>{const t=x.area+': '+x.title,u=sent.get(t);return '<li class="'+esc(x.level)+'"><b>'+esc(t)+'</b><span>'+esc(x.detail)+'</span><div class="row noprint" style="margin-top:auto;padding-top:8px">'+(u?'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">✓ У Notion — відкрити</a>':'<button class="btn" data-rec="'+i+'">→ Задача в Notion</button>')+'</div></li>'}).join('')+'</ul>'}
@@ -374,7 +377,7 @@ async function toNotion(x,btn){const id=rid(),t=x.area+': '+x.title;btn.disabled
     const res=await readJSON('notion_tasks/'+id+'.json');if(res&&res.url){D.notion=[{title:t,url:res.url}].concat(D.notion||[]);btn.outerHTML='<a class="btn" href="'+esc(res.url)+'" target="_blank" rel="noopener">✓ У Notion — відкрити</a>';status('Задачу створено в Notion')}
     else status((res&&res.error)||'Не вдалося створити задачу',1)}
   catch(e){const r=await readJSON('notion_tasks/'+id+'.json').catch(()=>null);status((r&&r.error)||e.message,1)}finally{btn.disabled=false}}
-const CHC=['amber','sky','blush','lilac','sage','stone'];
+const CHC=['pink','khaki','pink2','khaki2','lilac','stone'];
 function channels(ch){
   if(!ch||!ch.length)return '<p class="empty">Немає даних</p>';const max=Math.max(...ch.map(c=>c.sessions));
   return '<div id="chList">'+ch.map((c,i)=>'<button class="chrow" data-ch="'+esc(c.channel)+'" data-c="'+CHC[i%6]+'" aria-pressed="false"><div class="row" style="justify-content:space-between;gap:6px;margin-bottom:6px"><span class="small"><i class="dot" style="background:var(--'+CHC[i%6]+')"></i>'+esc(c.channel)+'</span><span class="small"><b>'+fmt(c.sessions)+'</b> '+chg(c.change)+'</span></div><div class="meter" style="background:var(--'+CHC[i%6]+');width:'+Math.max(2,c.sessions/max*100)+'%"></div></button>').join('')+'</div>';
@@ -579,14 +582,31 @@ function renderGeo(){
       h+='<div class="p s6 t3">'+hd('Кого AI називає замість нас',ENG[e0]+' · кількість промптів зі згадкою')+tc.map((x,i)=>'<div style="margin:0 0 10px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="small">'+esc(x[0])+'</span><span class="small mono">'+x[1]+'</span></div><div class="meter" style="background:var(--'+CHC[i%6]+');width:'+(x[1]/mx*100)+'%"></div></div>').join('')+'</div>';
       h+='<div class="p s6 t5">'+hd('Які сайти AI цитує',ENG[e0]+' · найчастіші домени-джерела — кандидати для PR і лінкбілдингу')+'<ul class="list">'+(S[e0].top_domains||[]).map(x=>'<li class="row" style="justify-content:space-between"><span>'+esc(x[0])+'</span><span class="small mono mute">'+x[1]+'</span></li>').join('')+'</ul></div>'}
   }
-  h+='<div class="p s6">'+hd('Сторінки, куди приходять з AI')+table([{h:'Сторінка',f:r=>esc(r.path)},{h:'Сесії',k:'sessions',n:1},{h:'Залуч.',n:1,f:r=>fmt(r.engagementRate)+'%'}],A.pages,'Поки немає даних')+'</div>';
-  h+='<div class="p s6 t6">'+hd('Як це працює')+'<ul class="small" style="margin:0;padding-left:18px"><li><b>Згадки</b> — частка промптів, де AI назвав CHI Software. <b>Цитування</b> — де дав посилання на chisw.com. <b>Share of voice</b> — наші згадки серед усіх згадок компаній.</li>'+
-    '<li>Зараз працює Claude з веб-пошуком. Щоб додати ChatGPT і Perplexity, додайте секрети <b>OPENAI_API_KEY</b> і <b>PERPLEXITY_API_KEY</b> у GitHub → Settings → Secrets → Actions.</li>'+
+  const grp=p=>/vacanc|career/i.test(p)?'jobs':p==='/'?'home':/^\/(ai|services|expertise|industries|solutions|technolog)/i.test(p)?'svc':/case-stud/i.test(p)?'case':/^\/blog/i.test(p)?'blog':'other';
+  const GL={home:'Головна',svc:'Послуги та AI',case:'Кейси',blog:'Блог',jobs:'Вакансії / кар’єра',other:'Інше'};
+  const pg=(A.pages||[]).filter(p=>p.path&&p.path!=='(not set)'),sums={};pg.forEach(p=>{const k=grp(p.path);sums[k]=(sums[k]||0)+p.sessions});const tot=Object.values(sums).reduce((a,b)=>a+b,0)||1;
+  h+='<div class="p s12">'+hd('Куди приходять з AI','Частина AI-трафіку — кандидати, які питають ChatGPT про вакансії CHI. Для маркетингу дивіться на бізнес-сторінки.')+
+    '<div class="row" style="gap:6px;margin-bottom:14px;height:12px;border-radius:99px;overflow:hidden">'+Object.entries(sums).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<span title="'+GL[k]+': '+v+'" style="height:12px;flex:'+v+';background:var(--'+(k==='jobs'?'stone':k==='home'?'khaki':k==='svc'?'pink':k==='case'?'pink2':'khaki2')+')"></span>').join('')+'</div>'+
+    '<div class="pills" id="aiPg">'+[['biz','Бізнес-сторінки'],['jobs','Вакансії'],['all','Усі']].map(([k,t],i)=>'<button class="pill" data-g="'+k+'" aria-pressed="'+!i+'">'+t+'</button>').join('')+'<span class="small mute" style="align-self:center">'+Object.entries(sums).sort((a,b)=>b[1]-a[1]).map(([k,v])=>GL[k]+' '+Math.round(v/tot*100)+'%').join(' · ')+'</span></div><div id="aiPgT"></div></div>';
+  const PL=G&&G.plan;
+  h+='<div class="p s12">'+hd('План покращення AI-видимості',PL?esc(PL.summary):'План з’явиться після перевірки — або згенеруйте його з поточних даних.','<button class="btn noprint" id="geoPlan">'+(PL?'Оновити план':'Згенерувати план')+' · ~1 хв</button>')+
+    (PL?((PL.quick_wins||[]).length?'<div class="box" style="background:var(--t2);margin-bottom:14px"><b>Швидкі перемоги</b><ul class="small" style="margin:6px 0 0;padding-left:18px">'+PL.quick_wins.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul></div>':'')+
+      '<div class="cards">'+(PL.tasks||[]).sort((a,b)=>(a.priority||3)-(b.priority||3)).map((t,i)=>'<div class="card"><div class="row" style="justify-content:space-between"><span class="prio p'+esc(t.priority||3)+'">P'+esc(t.priority||3)+'</span><span class="small mute">'+esc({content:'контент',pr:'PR',technical:'технічне',listings:'лістинги',measurement:'вимірювання'}[t.type]||t.type)+' · '+esc(t.effort||'')+' · '+esc(t.weeks||'')+' тиж.</span></div><h3>'+esc(t.title)+'</h3><p class="small">'+esc(t.why)+'</p>'+
+        '<p class="small mute"><b>Хто:</b> '+esc(t.owner||'—')+' · <b>KPI:</b> '+esc(t.kpi||'—')+'</p>'+((t.pages||[]).length?'<div class="tags">'+t.pages.slice(0,3).map(u=>'<span class="tag">'+esc(String(u).replace(/^https?:\/\/(www\.)?chisw\.com/,''))+'</span>').join('')+'</div>':'')+
+        '<div class="row noprint" style="margin-top:auto;padding-top:6px"><button class="btn" data-geot="'+i+'">→ Задача в Notion</button></div></div>').join('')+'</div>':'')+'</div>';
+  h+='<div class="p s12">'+hd('Як це працює')+'<ul class="small" style="margin:0;padding-left:18px"><li><b>Згадки</b> — частка промптів, де AI назвав CHI Software. <b>Цитування</b> — де дав посилання на chisw.com. <b>Share of voice</b> — наші згадки серед усіх згадок компаній.</li>'+
+    '<li>Зараз працює Claude з веб-пошуком. Щоб додати ChatGPT, додайте секрет <b>OPENAI_API_KEY</b> у GitHub → Settings → Secrets → Actions (Perplexity — <b>PERPLEXITY_API_KEY</b>, якщо з’явиться).</li>'+
     '<li>Промпти редагуються у файлі <a href="https://github.com/'+esc(cfg.repo)+'/edit/'+esc(cfg.branch)+'/seo/knowledge/geo_prompts.txt" target="_blank" rel="noopener">seo/knowledge/geo_prompts.txt</a>.</li>'+
     '<li>Обмеження: ми бачимо, <i>коли</i> AI цитує контент, але не <i>чому</i>. Відповіді змінюються від запуску до запуску — дивіться на тренд, а не на одну перевірку.</li></ul></div></div>';
   el.innerHTML=h;
-  if((A.series||[]).length)lineChart($('#chAi'),[{c:'var(--lilac)',v:A.series.map(s=>s.sessions),d:A.series.map(s=>s.date)}],A.series.findIndex(s=>s.date>=((D.latest||{}).period||{}).start));
-  $('#geoRun').onclick=async()=>{const id=rid(),b=$('#geoRun');b.disabled=true;try{await dispatch('seo-geo.yml',{request_id:id});await watch('seo-geo.yml',id,'GEO-перевірка');D.geo=await readJSON('geo.json');status('');renderGeo()}catch(e){status(e.message,1)}finally{b.disabled=false}};
+  if((A.series||[]).length)lineChart($('#chAi'),[{c:'var(--pink)',v:A.series.map(s=>s.sessions),d:A.series.map(s=>s.date)}],A.series.findIndex(s=>s.date>=((D.latest||{}).period||{}).start));
+  const ap=$('#aiPg');const showPg=k=>{ap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===k));const rows=pg.filter(p=>k==='all'||(k==='jobs'?grp(p.path)==='jobs':grp(p.path)!=='jobs'));
+    $('#aiPgT').innerHTML=table([{h:'Сторінка',f:r=>link('https://chisw.com'+r.path,r.path)},{h:'Тип',f:r=>'<span class="tag">'+GL[grp(r.path)]+'</span>'},{h:'Сесії',k:'sessions',n:1},{h:'Залуч.',n:1,f:r=>fmt(r.engagementRate)+'%'},{h:'Ключ. події',k:'keyEvents',n:1}],rows.slice(0,40),'Поки немає даних')};
+  if(ap){ap.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)showPg(b.dataset.g)});showPg('biz')}
+  const tasks=((PL||{}).tasks||[]).slice().sort((a,b)=>(a.priority||3)-(b.priority||3));
+  el.querySelectorAll('[data-geot]').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.geot];toNotion({area:'GEO',title:t.title,detail:t.why+' KPI: '+(t.kpi||'')+'. '+(t.pages||[]).join(' '),level:t.priority===1?'alert':'todo'},b)});
+  $('#geoPlan').onclick=async()=>{const id=rid(),b=$('#geoPlan');b.disabled=true;try{await dispatch('seo-geo.yml',{mode:'plan',request_id:id});await watch('seo-geo.yml',id,'План AI-видимості');D.geo=await readJSON('geo.json');status('');renderGeo()}catch(e){status(e.message,1)}finally{b.disabled=false}};
+  $('#geoRun').onclick=async()=>{const id=rid(),b=$('#geoRun');b.disabled=true;try{await dispatch('seo-geo.yml',{mode:'full',request_id:id});await watch('seo-geo.yml',id,'GEO-перевірка');D.geo=await readJSON('geo.json');status('');renderGeo()}catch(e){status(e.message,1)}finally{b.disabled=false}};
 }
 
 /* ---------- Donors (beta) ---------- */
