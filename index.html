@@ -311,11 +311,11 @@ function clarity(c){
   if(!c||!c.enabled)return '<p class="mute">Clarity не подключён. Добавьте секрет <b>CLARITY_TOKEN</b> в GitHub (Settings → Secrets → Actions). Токен берётся в Clarity: Settings → Data Export → Generate new API token.</p>';
   const m=c.metrics||{},g=(n,k)=>(m[n]||{})[k];
   const hist=D.history.filter(h=>h.clarity);
-  return '<div class="kpis">'+[['Сессии за сутки',g('Traffic','totalSessionCount')],['Средняя глубина скролла',g('ScrollDepth','averageScrollDepth'),'%'],['Активное время, с',g('EngagementTime','activeTime')],
+  return '<div class="kpis">'+[['Сессии за сутки',g('Traffic','totalSessionCount')],['Пользователи',g('Traffic','distinctUserCount')],['Средняя глубина скролла',g('ScrollDepth','averageScrollDepth'),'%'],['Активное время, с',g('EngagementTime','activeTime')],
     ['Сессии с rage-кликами',g('RageClickCount','sessionsWithMetricPercentage'),'%'],['Сессии с dead-кликами',g('DeadClickCount','sessionsWithMetricPercentage'),'%'],['Быстрые возвраты',g('QuickbackClick','sessionsWithMetricPercentage'),'%']]
     .map(([l,v,s])=>'<div class="kpi"><span>'+l+'</span><b>'+fmt(v)+(v!=null&&s?s:'')+'</b></div>').join('')+'</div>'+
     (hist.length>1?'<p class="small mute">История накоплена за '+hist.length+' дн.</p>':'<p class="small mute">Clarity отдаёт данные только за последние сутки, поэтому история копится с каждым ежедневным запуском.</p>')+
-    '<h3 style="margin:14px 0 6px">Страницы с проблемными кликами</h3>'+table([{h:'Страница',f:r=>link(r.url)},{h:'Rage',k:'RageClickCount',n:1},{h:'Dead',k:'DeadClickCount',n:1},{h:'Quickback',k:'QuickbackClick',n:1}],c.problem_pages,'Проблемных страниц не найдено');
+    '<h3 style="margin:14px 0 6px">Страницы с проблемными кликами</h3>'+table([{h:'Страница',f:r=>link(r.url)},{h:'Сессии',k:'sessions',n:1},{h:'Rage',n:1,f:r=>fmt(r.RageClickCount)+(r.RageClickCountPct!=null?' <span class="mute">'+fmt(r.RageClickCountPct)+'%</span>':'')},{h:'Dead',n:1,f:r=>fmt(r.DeadClickCount)+(r.DeadClickCountPct!=null?' <span class="mute">'+fmt(r.DeadClickCountPct)+'%</span>':'')},{h:'Quickback',k:'QuickbackClick',n:1}],c.problem_pages,'Проблемных страниц не найдено');
 }
 
 /* ---------- Keywords ---------- */
