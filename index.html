@@ -6,26 +6,31 @@
 <meta name="robots" content="noindex,nofollow">
 <title>SEO-монитор chisw.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: newsroom graphics desk — finding first, numbers with their change, then what to do.
-   IDEA: a lab poster for one website: oxford-blue band, white result panels, magenta for the result that matters.
-   PICTURE: 56-day traffic line (current period vs previous) leads the first screen beside the KPI grid.
-   COLOUR and TYPE: oxford blue #0b1f4b, white, magenta #e0115f; Red Hat Display 700 / Red Hat Text.
-   LAYOUT: sticky band with tabs + refresh; panels in a 12-col grid that stacks below 760px. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0e1a3d);--ink:light-dark(#0b1f4b,#e6ebf7);--mute:light-dark(#5b6787,#93a0c2);--line:light-dark(#dde3ef,#1f2d57);--band:#0b1f4b;--acc:#e0115f;--good:light-dark(#0d7a4f,#3ed39a);--bad:light-dark(#c4123f,#ff6b93);--soft:light-dark(#f5f7fb,#0a1534)}
+/* VOICE: calm, balanced, a lot of air — a studio object, not a report.
+   IDEA: a stack of river pebbles = balance of the site's numbers; soft neumorphic stone surfaces.
+   PICTURE: speckled pebble stack in the overview hero beside the key figures.
+   COLOUR and TYPE: pale stone grey, sage #6f8f5c, amber #e8892f, blush #e8b4ae, speckled cream; Unbounded 300 for figures, Manrope for text.
+   LAYOUT: floating pill bar, raised panels r=28, inset tiles; night = glass on black (water-lily). */
+:root{color-scheme:light dark;
+--bg:light-dark(#e2e2df,#0f0f0f);--panel:light-dark(#e6e6e3,rgb(255 255 255/.045));--ink:light-dark(#2a2a28,#ecebe6);--mute:light-dark(#86867f,#8e8d86);
+--line:light-dark(#d3d3cf,rgb(255 255 255/.08));--hi:light-dark(#ffffff,rgb(255 255 255/0));--lo:light-dark(#bebeb9,rgb(0 0 0/.55));
+--acc:light-dark(#5f7f4e,#9db88a);--sage:light-dark(#6f8f5c,#a3bd8f);--amber:#e8892f;--blush:light-dark(#d99a93,#eab9b3);--cream:light-dark(#cfc6b6,#e9e2d4);
+--good:light-dark(#4f7a3c,#9fd08a);--bad:light-dark(#c2603a,#f09a78);--soft:light-dark(#e6e6e3,rgb(255 255 255/.04));--btn:light-dark(#2a2a28,#ecebe6);--btnink:light-dark(#f2f2ef,#151515)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:22px}h3{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:21px}h3{font-size:16px}
 a{color:inherit}
 button,input,select{font:inherit;font-size:16px}
-.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600;box-shadow:5px 5px 12px var(--lo),-5px -5px 12px var(--hi);transition:box-shadow .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}.btn:active{box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);transform:none}
+.btn.pri{background:var(--btn);color:var(--btnink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 .btn:disabled{opacity:.55;cursor:wait}
-input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input,select{min-height:48px;padding:0 18px;border-radius:99px;border:0;background:var(--panel);color:var(--ink);box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi)}
 .mute{color:var(--mute)}.small{font-size:13px}
 .up{color:var(--good)}.down{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -34,78 +39,90 @@ input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid 
 <body>
 
 <style>
-.top{background:var(--band);color:#fff;position:sticky;top:0;z-index:5}
-.top .in{max-width:1240px;margin:auto;padding:14px max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.top h1{font-size:22px;flex:1 1 220px}
-.top h1 small{display:block;font:500 13px "Red Hat Text",sans-serif;color:#aab6d6;margin-top:3px}
-.top .btn{background:transparent;color:#fff;border-color:#33477e}
-.top .btn.pri{background:var(--acc);border-color:var(--acc)}
-.tabs{max-width:1240px;margin:auto;padding:0 max(4vw,16px);display:flex;gap:4px;overflow-x:auto}
-.tab{flex:none;color:#c6cfe6;text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;font-weight:600}
-.tab[aria-current=page]{color:#fff;border-color:var(--acc)}
-.status{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
-.status div{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#16295e;color:#fff;font-size:14px}
+.top{position:sticky;top:0;z-index:5;padding:14px max(3vw,12px) 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.bar{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--panel);box-shadow:8px 8px 20px var(--lo),-8px -8px 20px var(--hi);backdrop-filter:blur(18px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:300 20px Unbounded,sans-serif;letter-spacing:.02em;margin-right:auto}
+.logo b{font-weight:400;color:var(--sage)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px}
+.tab{flex:none;color:var(--mute);text-decoration:none;padding:9px 16px;border-radius:99px;font-weight:600;font-size:15px}
+.tab[aria-current=page]{color:var(--ink);box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}
+.acts{display:flex;gap:8px;margin-left:auto}
+.btn.ico{width:44px;padding:0;display:grid;place-items:center}
+.stamp{max-width:1240px;margin:10px auto 0;padding:0 22px;font:400 12px "JetBrains Mono",monospace;color:var(--mute)}
+.status{max-width:1240px;margin:auto}
+.status div{margin:8px 0 0;padding:10px 18px;border-radius:18px;background:var(--panel);box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);font-size:14px}
 .status div:empty{display:none}
+@media(max-width:820px){.bar{border-radius:28px}.tabs{order:3;width:100%}.logo{font-size:17px}}
 </style>
 <header class="top">
-  <div class="in">
-    <h1>SEO-монитор chisw.com<small id="stamp">Данные ещё не загружены</small></h1>
-    <button class="btn pri" id="refresh">Обновить данные</button>
-    <button class="btn" id="openSettings" aria-label="Настройки доступа">Доступ</button>
+  <div class="bar">
+    <a class="logo" href="#overview"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="11" cy="22" rx="10" ry="4" fill="var(--sage)"/><ellipse cx="11" cy="15.5" rx="8" ry="3.6" fill="var(--blush)"/><ellipse cx="11" cy="9.5" rx="6.4" ry="3.2" fill="var(--amber)"/><ellipse cx="11" cy="4" rx="4.6" ry="3" fill="var(--cream)"/></svg>chisw<b>seo</b></a>
+    <nav class="tabs" aria-label="Разделы">
+      <a class="tab" href="#overview">Обзор</a>
+      <a class="tab" href="#keywords">Ключевые слова</a>
+      <a class="tab" href="#competitors">Конкуренты</a>
+      <a class="tab" href="#report">Отчёт</a>
+    </nav>
+    <div class="acts">
+      <button class="btn pri" id="refresh">Обновить ↻</button>
+      <button class="btn ico" id="openSettings" aria-label="Настройки доступа"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+    </div>
   </div>
+  <p class="stamp" id="stamp">Данные ещё не загружены</p>
   <div class="status"><div id="statusLine" role="status"></div></div>
-  <nav class="tabs" aria-label="Разделы">
-    <a class="tab" href="#overview">Обзор</a>
-    <a class="tab" href="#keywords">Ключевые слова</a>
-    <a class="tab" href="#competitors">Конкуренты</a>
-    <a class="tab" href="#report">Отчёт</a>
-  </nav>
 </header>
 
 <style>
-main{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 60px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+main{max-width:1240px;margin:auto;padding:18px max(3vw,12px) 70px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.p{position:relative;background:var(--panel);border-radius:28px;padding:24px 26px;box-shadow:10px 10px 26px var(--lo),-10px -10px 26px var(--hi);border:1px solid light-dark(transparent,rgb(255 255 255/.07));backdrop-filter:blur(20px)}
 .s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}
 @media(max-width:900px){.s8,.s4,.s5,.s7{grid-column:span 12}}
-@media(max-width:760px){.s6{grid-column:span 12}}
-.p>h2,.p>h3{margin-bottom:10px}
-.lede{font-size:15px;color:var(--mute);margin:-4px 0 12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kpi{padding:12px 14px;border-radius:12px;background:var(--soft)}
-.kpi b{display:block;font:700 clamp(22px,3vw,30px)/1.1 "Red Hat Display",sans-serif;white-space:nowrap}
-.kpi span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.s6{grid-column:span 12}.p{padding:20px 18px;border-radius:24px}.grid{gap:16px}}
+.p>h2,.p>h3{margin-bottom:12px}
+.lede{font-size:15px;color:var(--mute);margin:-4px 0 16px;max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px 28px;align-items:center}
+.hero .lede{margin-top:14px}.hero h2{font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:-.02em}
+.hero .peb{width:100%;max-width:230px;justify-self:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .peb{order:-1;max-width:130px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{position:relative;padding:14px 16px 13px;border-radius:20px;background:var(--soft);box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi)}
+.kpi::after{content:"";position:absolute;top:15px;right:15px;width:9px;height:9px;border-radius:50%;background:var(--sage)}
+.kpi:nth-child(4n+2)::after{background:var(--amber)}.kpi:nth-child(4n+3)::after{background:var(--blush)}.kpi:nth-child(4n+4)::after{background:var(--cream)}
+.kpi b{display:block;font:300 clamp(22px,2.6vw,30px)/1.15 Unbounded,sans-serif;white-space:nowrap;margin:2px 0}
+.kpi span{font-size:13px;color:var(--mute);padding-right:14px;display:block}
 .kpi i{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
 .fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
-.legend b{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td a{overflow-wrap:anywhere}
+td a{overflow-wrap:anywhere;text-decoration-color:var(--line);text-underline-offset:3px}
 .scroll{overflow-x:auto}
-.bar{height:8px;border-radius:4px;background:var(--acc);opacity:.85}
-.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
-.chip.commercial,.chip.transactional{background:#e0115f1a;border-color:#e0115f55}
-.recs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.recs li{padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--mute)}
-.recs li.alert{border-color:var(--bad)}.recs li.good{border-color:var(--good)}.recs li.todo{border-color:var(--acc)}
-.recs b{display:block}.recs span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
-.md h2,.md h3{font-size:17px;margin:16px 0 6px}.md p,.md ul,.md ol{margin:0 0 8px}.md li{margin:2px 0}
+.bar-t{height:10px;border-radius:99px;background:var(--sage);box-shadow:inset -2px -2px 4px rgb(0 0 0/.12),inset 2px 2px 4px rgb(255 255 255/.35)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);box-shadow:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi);white-space:nowrap}
+.chip.commercial,.chip.transactional{color:light-dark(#a8561b,#f2a865)}.chip.informational{color:var(--acc)}
+.recs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.recs li{position:relative;padding:16px 18px 16px 40px;border-radius:22px;background:var(--soft);box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi)}
+.recs li::before{content:"";position:absolute;left:17px;top:21px;width:11px;height:11px;border-radius:50%;background:var(--cream)}
+.recs li.alert::before{background:var(--amber)}.recs li.good::before{background:var(--sage)}.recs li.todo::before{background:var(--blush)}
+.recs b{display:block;font-weight:600;margin-bottom:3px}.recs span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.md h2,.md h3{font-size:17px;margin:18px 0 6px}.md p,.md ul,.md ol{margin:0 0 8px}.md li{margin:3px 0}
 .empty{padding:28px;text-align:center;color:var(--mute)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .row input{flex:1 1 240px}
-.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.subtabs button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:14px}
-.subtabs button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
-.hist{display:flex;gap:8px;flex-wrap:wrap}
-.hist button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.card{padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.subtabs,.hist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.subtabs button,.hist button{min-height:38px;padding:0 15px;border-radius:99px;border:0;background:var(--panel);color:var(--ink);cursor:pointer;font-size:14px;box-shadow:4px 4px 9px var(--lo),-4px -4px 9px var(--hi)}
+.subtabs button[aria-pressed=true]{box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{padding:18px;border-radius:22px;background:var(--soft);box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi)}
 .card h3{margin-bottom:6px}
 .err{color:var(--bad);font-size:14px}
-@media print{.top,#v-report .row,#chHist,.p:has(#chHist){display:none!important}body{background:#fff}.p{border:0;padding:0}}
+.p::before{content:attr(data-n);position:absolute;top:22px;right:24px;font:400 11px "JetBrains Mono",monospace;color:var(--mute);opacity:.8}
+@media print{.top,#v-report .row,.p:has(#chHist){display:none!important}body{background:#fff}.p{box-shadow:none;padding:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 </style>
 <main>
@@ -116,10 +133,10 @@ td a{overflow-wrap:anywhere}
 </main>
 
 <style>
-dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink)}
-dialog::backdrop{background:#070f26b3}
-dialog form{padding:22px;display:grid;gap:12px}
-dialog label{display:grid;gap:4px;font-weight:600;font-size:14px}
+dialog{border:0;border-radius:30px;padding:0;max-width:560px;width:calc(100% - 28px);background:light-dark(#e6e6e3,#1b1b1a);color:var(--ink);box-shadow:20px 20px 50px rgb(0 0 0/.25)}
+dialog::backdrop{background:rgb(20 20 18/.45);backdrop-filter:blur(6px)}
+dialog form{padding:26px;display:grid;gap:14px}
+dialog label{display:grid;gap:6px;font-weight:600;font-size:14px}
 dialog ol{margin:0;padding-left:20px;font-size:14px;color:var(--mute)}
 </style>
 <dialog id="settings">
@@ -180,7 +197,7 @@ async function watch(wf,id,label){
   }
   throw new Error(label+': слишком долго, проверьте вкладку Actions в GitHub.');
 }
-function status(t,isErr){const s=$('#statusLine');s.textContent=t||'';s.style.background=isErr?'#7a0d33':''}
+function status(t,isErr){const s=$('#statusLine');s.textContent=t||'';s.style.color=isErr?'var(--bad)':''}
 
 /* ---------- helpers ---------- */
 function delta(cur,prev,invert,suffix='%'){
@@ -225,7 +242,7 @@ function lineChart(el,lines,split){
         if(split){const xs=x(split);out+='<rect x="'+xs+'" y="'+pt+'" width="'+(W-pr-xs)+'" height="'+(H-pt-pb)+'" fill="var(--acc)" opacity=".05"/><text x="'+(xs+6)+'" y="'+(pt+14)+'" font-size="11" fill="var(--mute)">текущий период</text>'}
         const lab=[0,Math.floor(n/2),n-1];lab.forEach((i,k)=>{if(l.d[i])out+='<text x="'+x(i)+'" y="'+(H-6)+'" font-size="11" fill="var(--mute)" text-anchor="'+(k===0?'start':k===2?'end':'middle')+'">'+esc(l.d[i].slice(5))+'</text>'});
       }
-      out+='<polyline fill="none" stroke="'+l.c+'" stroke-width="'+(li?1.5:2.5)+'" '+(li?'stroke-dasharray="4 3"':'')+' points="'+l.v.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+      out+='<polyline fill="none" stroke="'+l.c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(li?2:3)+'" '+(li?'stroke-dasharray="1 6"':'')+' points="'+l.v.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
     });
     svg.innerHTML=out;
   };
@@ -234,16 +251,24 @@ function lineChart(el,lines,split){
 function spark(v){if(!v||v.length<2)return '';const max=Math.max(...v,1);return '<svg viewBox="0 0 100 24" width="100" height="24" aria-hidden="true"><polyline fill="none" stroke="var(--acc)" stroke-width="2" points="'+v.map((y,i)=>(i*100/(v.length-1))+','+(22-20*y/max)).join(' ')+'"/></svg>'}
 
 /* ---------- Overview ---------- */
+const PEB=(()=>{const sp=[[96,40],[108,52],[122,36],[132,58],[146,44],[118,66],[102,62],[140,30],[156,56],[90,54],[128,46],[112,30]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.6" fill="#6d5a48" opacity=".55"/>').join('');
+const st=(id,c1,c2)=>'<radialGradient id="'+id+'" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></radialGradient>';
+return '<svg class="peb" viewBox="0 0 240 300" role="img" aria-label="Стопка камней"><defs>'+st('g1','#c9dcb8','#5f7f4e')+st('g2','#f6d6d0','#cf8f88')+st('g3','#ffd29c','#d9741f')+st('g4','#fbf7ef','#cfc4b0')+
+'<filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs><ellipse cx="124" cy="284" rx="100" ry="10" fill="#000" opacity=".18" filter="url(#bl)"/>'+
+'<path d="M30 246c0-30 44-44 94-44s92 14 92 42-40 36-92 36-94-8-94-34z" fill="url(#g1)"/>'+
+'<path d="M48 186c2-24 36-36 76-36s74 12 72 36-34 32-74 32-76-8-74-32z" fill="url(#g2)"/>'+
+'<path d="M66 140c2-20 30-30 60-30s58 10 56 30-26 28-58 28-60-8-58-28z" fill="url(#g3)"/>'+
+'<g transform="translate(0,24)"><path d="M82 52c4-24 22-34 44-34s42 12 40 36-18 34-42 34-46-12-42-36z" fill="url(#g4)"/>'+sp+'</g></svg>'})();
 function renderOverview(){
   const el=$('#v-overview'),L=D.latest;
   if(!L){el.innerHTML='<div class="p empty">Данных пока нет. Нажмите «Обновить данные» — первый сбор займёт 2–4 минуты.</div>';return}
   const g=L.gsc||{},a=L.ga4||{},c=L.clarity||{},gt=(g.totals||{}).all,at=a.totals,pr=L.period||{};
   let h='<div class="grid">';
-  h+='<div class="p s12"><h2>'+headline(L)+'</h2><p class="lede">Период '+esc(pr.start)+' — '+esc(pr.end)+', сравнение с предыдущими '+esc(pr.days||28)+' днями. Запросы и позиции — по США.</p><div class="kpis">'+
+  h+='<div class="p s12 hero"><div><h2>'+headline(L)+'</h2><p class="lede">Период '+esc(pr.start)+' — '+esc(pr.end)+', сравнение с предыдущими '+esc(pr.days||28)+' днями. Запросы и позиции — по США.</p><div class="kpis">'+
     (gt?kpi('Клики из Google',gt.cur.clicks,gt.prev.clicks)+kpi('Показы',gt.cur.impressions,gt.prev.impressions)+kpi('CTR',gt.cur.ctr,gt.prev.ctr,{pct:1})+kpi('Средняя позиция',gt.cur.position,gt.prev.position,{invert:1}):'')+
     (at?kpi('Сессии GA4',at.cur.sessions,at.prev.sessions)+kpi('Пользователи',at.cur.totalUsers,at.prev.totalUsers)+kpi('Вовлечённость',at.cur.engagementRate,at.prev.engagementRate,{pct:1})+(a.has_key_events?kpi('Ключевые события',at.cur.keyEvents,at.prev.keyEvents):''):'')+
-    '</div>'+errs(L.errors)+'</div>';
-  h+='<div class="p s8"><h3>Клики из Google и сессии по дням</h3><div class="fig" id="chMain"><svg></svg></div><div class="legend"><span><b style="background:var(--acc)"></b>Клики (GSC)</span><span><b style="background:var(--mute)"></b>Сессии (GA4), пунктир</span></div></div>';
+    '</div>'+errs(L.errors)+'</div>'+PEB+'</div>';
+  h+='<div class="p s8"><h3>Клики из Google и сессии по дням</h3><div class="fig" id="chMain"><svg></svg></div><div class="legend"><span><b style="background:var(--sage)"></b>Клики из Google</span><span><b style="background:var(--amber)"></b>Сессии GA4 (точки)</span><span>каждая линия в своём масштабе</span></div></div>';
   h+='<div class="p s4"><h3>Каналы трафика</h3>'+channels(a.channels)+'</div>';
   h+='<div class="p s12"><h2>Что сделать</h2><p class="lede">Правила по порогам: падение кликов, низкий CTR, позиции 8–20, низкая вовлечённость, rage-клики.</p>'+recs(L.recommendations)+'</div>';
   h+='<div class="p s12"><h2>Запросы</h2><div class="subtabs" id="qTabs">'+[['striking_distance','В шаге от топ-10'],['new','Новые'],['growing','Растущие'],['movers_up','Выросли позиции'],['movers_down','Упали позиции'],['top_queries','Топ по кликам']].map(([k,t],i)=>'<button data-k="'+k+'" aria-pressed="'+!i+'">'+t+' <span class="mute">'+((g[k]||[]).length)+'</span></button>').join('')+'</div><div id="qTable"></div></div>';
@@ -256,7 +281,7 @@ function renderOverview(){
   h+='</div>';el.innerHTML=h;
   if(g.series&&g.series.length){
     const gs=g.series,gm=new Map((a.series||[]).map(s=>[s.date,s.sessions]));
-    lineChart($('#chMain'),[{c:'var(--acc)',v:gs.map(s=>s.clicks),d:gs.map(s=>s.date)},{c:'var(--mute)',v:gs.map(s=>gm.get(s.date)||0),d:gs.map(s=>s.date)}],gs.findIndex(s=>s.date>=pr.start));
+    lineChart($('#chMain'),[{c:'var(--sage)',v:gs.map(s=>s.clicks),d:gs.map(s=>s.date)},{c:'var(--amber)',v:gs.map(s=>gm.get(s.date)||0),d:gs.map(s=>s.date)}],gs.findIndex(s=>s.date>=pr.start));
   }
   const qt=$('#qTabs');const show=k=>{qt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#qTable').innerHTML=queryTable(k,g[k])};
   qt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});show('striking_distance');
@@ -270,7 +295,7 @@ function errs(e){return e&&e.length?'<p class="err">Часть данных не
 function recs(r){return r&&r.length?'<ul class="recs">'+r.map(x=>'<li class="'+esc(x.level)+'"><b>'+esc(x.area)+': '+esc(x.title)+'</b><span>'+esc(x.detail)+'</span></li>').join('')+'</ul>':'<p class="empty">Срочных задач нет</p>'}
 function channels(ch){
   if(!ch||!ch.length)return '<p class="empty">Нет данных</p>';const max=Math.max(...ch.map(c=>c.sessions));
-  return ch.map(c=>'<div style="margin:0 0 10px"><div class="row" style="justify-content:space-between;gap:6px"><span>'+esc(c.channel)+'</span><span class="small"><b>'+fmt(c.sessions)+'</b> '+chg(c.change)+'</span></div><div class="bar" style="width:'+(c.sessions/max*100)+'%"></div></div>').join('');
+  return ch.map(c=>'<div style="margin:0 0 10px"><div class="row" style="justify-content:space-between;gap:6px"><span>'+esc(c.channel)+'</span><span class="small"><b>'+fmt(c.sessions)+'</b> '+chg(c.change)+'</span></div><div class="bar-t" style="background:var(--'+['sage','amber','blush','cream'][ch.indexOf(c)%4]+');width:'+(c.sessions/max*100)+'%"></div></div>').join('');
 }
 function queryTable(k,rows){
   const base=[{h:'Запрос',f:r=>esc(r.query)}];
@@ -297,7 +322,7 @@ function clarity(c){
 function renderKeywords(){
   const el=$('#v-keywords');
   el.innerHTML='<div class="grid"><div class="p s12"><h2>Исследование ключевого слова</h2><p class="lede">Объём, сложность, интент, тренд за 12 месяцев, связанные запросы, вопросы из «Похожие вопросы», топ-10 Google и наша текущая позиция. Около минуты, ~$0.05 DataForSEO.</p>'+
-    '<form class="row" id="kwForm"><input id="kwIn" placeholder="например, ai agent development" required maxlength="120" aria-label="Ключевое слово"><select id="kwLoc" aria-label="Страна">'+Object.entries(LOC).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button class="btn pri" id="kwBtn">Исследовать</button></form>'+
+    '<form class="row" id="kwForm"><input id="kwIn" placeholder="например, ai agent development" required maxlength="120" aria-label="Ключевое слово"><select id="kwLoc" aria-label="Страна">'+Object.entries(LOC).map(([k,v])=>'<option value="'+k+'"'+(k==='2840'?' selected':'')+'>'+v+'</option>').join('')+'</select><button class="btn pri" id="kwBtn">Исследовать</button></form>'+
     (D.kwIndex.length?'<p class="small mute" style="margin:14px 0 6px">Прошлые запросы</p><div class="hist" id="kwHist">'+D.kwIndex.slice(0,30).map(k=>'<button data-id="'+esc(k.id)+'">'+esc(k.keyword)+' <span class="mute">'+fmt(k.volume)+'</span></button>').join('')+'</div>':'')+
     '</div><div class="s12" id="kwOut"></div></div>';
   $('#kwForm').addEventListener('submit',async e=>{e.preventDefault();const kw=$('#kwIn').value.trim();if(!kw)return;const id=rid();const b=$('#kwBtn');b.disabled=true;
@@ -317,7 +342,7 @@ function showKw(){
   if(i.clusters&&i.clusters.length)h+='<div class="p s12"><h3>Группы связанных запросов</h3><div class="cards">'+i.clusters.map(c=>'<div class="card"><h3>'+esc(c.name)+'</h3>'+intent(c.intent)+'<p class="small">'+(c.keywords||[]).map(esc).join(', ')+'</p></div>').join('')+'</div></div>';
   h+='<div class="p s7"><h3>Связанные запросы</h3>'+table([{h:'Запрос',f:r=>esc(r.keyword)},{h:'Объём',k:'volume',n:1},{h:'KD',k:'kd',n:1},{h:'Интент',f:r=>intent(r.intent)}],(k.related||[]).slice(0,40))+'</div>';
   h+='<div class="p s5"><h3>Топ-10 Google</h3>'+table([{h:'#',k:'pos',n:1},{h:'Сайт',f:r=>link(r.url)}],serp.organic)+(serp.paa&&serp.paa.length?'<h3 style="margin-top:14px">Похожие вопросы</h3><ul>'+serp.paa.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':'')+'</div></div>';
-  o.innerHTML=h;
+  o.innerHTML=h;numberPanels();
 }
 
 /* ---------- Competitors ---------- */
@@ -346,9 +371,9 @@ function showComp(){
   if(i.clusters)h+='<div class="p s12"><h3>Тематические кластеры</h3><div class="cards">'+i.clusters.map(k=>'<div class="card"><h3>'+esc(k.name)+'</h3><p class="small">'+intent(k.intent)+' · <b>'+fmt(k.volume)+'</b> запросов/мес'+(k.gap_keywords&&k.gap_keywords.length?' · <span class="down">'+k.gap_keywords.length+' разрыв</span>':'')+'</p><p class="small">'+(k.keywords||[]).map(esc).join(', ')+'</p><p class="small mute">'+esc(k.note)+'</p></div>').join('')+'</div></div>';
   if(i.chi_moves)h+='<div class="p s12"><h3>Что делать CHI</h3><ul>'+i.chi_moves.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(i.recent_focus?'<p class="mute">'+esc(i.recent_focus)+'</p>':'')+'</div>';
   h+='<div class="p s7"><h3>Разрыв: они в топ-10, нас нет в топ-20</h3>'+table([{h:'Запрос',f:r=>esc(r.keyword)},{h:'Объём',k:'volume',n:1},{h:'Их поз.',k:'pos',n:1},{h:'Наша',n:1,f:r=>r.our_pos?fmt(r.our_pos):'—'}],(c.gap||[]).slice(0,40),'Разрывов не найдено')+'</div>';
-  h+='<div class="p s5"><h3>Разделы сайта</h3>'+(sec.length?sec.slice(0,18).map(s=>'<div style="margin:0 0 8px"><div class="row" style="justify-content:space-between"><span class="small">/'+esc(s.section)+'</span><span class="small">'+fmt(s.pages)+'</span></div><div class="bar" style="width:'+(s.pages/smax*100)+'%"></div></div>').join(''):'<p class="empty">Sitemap не найден</p>')+'</div>';
+  h+='<div class="p s5"><h3>Разделы сайта</h3>'+(sec.length?sec.slice(0,18).map(s=>'<div style="margin:0 0 8px"><div class="row" style="justify-content:space-between"><span class="small">/'+esc(s.section)+'</span><span class="small">'+fmt(s.pages)+'</span></div><div class="bar-t" style="width:'+(s.pages/smax*100)+'%"></div></div>').join(''):'<p class="empty">Sitemap не найден</p>')+'</div>';
   h+='<div class="p s12"><h3>Свежие страницы (60 дней)</h3>'+table([{h:'Дата',k:'date'},{h:'Страница',f:r=>link(r.url)}],c.recent_pages)+'</div></div>';
-  o.innerHTML=h;
+  o.innerHTML=h;numberPanels();
 }
 
 /* ---------- Report ---------- */
@@ -380,7 +405,7 @@ function renderReport(){
     '<div class="p s12"><h3>История ежедневных снимков</h3><p class="lede">Клики из Google за 28 дней на дату снимка ('+hist.length+' снимков).</p><div class="fig" id="chHist" style="min-height:200px"><svg></svg></div></div>'+
     '<div class="p s12 md" id="rBody"></div></div>';
   $('#rBody').innerHTML=md(reportMd().replace(/^\|.*\|$/gm,l=>/---|Показатель \|/.test(l)?'':'- '+l.split('|').filter(Boolean).map(s=>s.trim()).join(' · ')));
-  if(hist.length>1)lineChart($('#chHist'),[{c:'var(--acc)',v:hist.map(h=>(h.gsc||{}).clicks||0),d:hist.map(h=>h.date)}]);
+  if(hist.length>1)lineChart($('#chHist'),[{c:'var(--sage)',v:hist.map(h=>(h.gsc||{}).clicks||0),d:hist.map(h=>h.date)}]);
   $('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(reportMd());status('Отчёт скопирован')}catch{status('Браузер не дал скопировать — используйте «Скачать .md»',1)}};
   $('#rMd').onclick=()=>save('seo-report-'+D.latest.period.end+'.md',reportMd(),'text/markdown');
   $('#rCsv').onclick=()=>save('seo-queries-'+D.latest.period.end+'.csv',csv(),'text/csv');
@@ -392,7 +417,8 @@ function renderReport(){
 const views={overview:renderOverview,keywords:renderKeywords,competitors:renderCompetitors,report:renderReport};
 function route(){const v=(location.hash.slice(1)in views)?location.hash.slice(1):'overview';
   document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.getAttribute('href')==='#'+v?'page':'false'));views[v]()}
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.getAttribute('href')==='#'+v?'page':'false'));views[v]();numberPanels()}
+function numberPanels(){document.querySelectorAll('main section:not([hidden]) .p').forEach((p,i)=>p.dataset.n=String(i+1).padStart(2,'0'))}
 async function load(){
   if(!cfg.token){openSettings();return}
   status('Загружаю данные из GitHub…');
