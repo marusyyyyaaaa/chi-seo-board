@@ -16,12 +16,12 @@
    LAYOUT: one 1240px column, 12-col grid of flat cards with hairline borders; stacks under 760px. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f1fb,#120e18);--card:light-dark(rgb(255 255 255/.84),rgb(255 255 255/.055));--sub:light-dark(#faf6fd,rgb(255 255 255/.045));--glass-b:light-dark(rgb(255 255 255/.95),rgb(255 255 255/.08));--glass-hi:light-dark(#fff,rgb(255 255 255/.05));
---ink:light-dark(#1b1626,#f3eefa);--mute:light-dark(#7a7088,#a49bb3);--line:light-dark(rgb(90 50 130/.1),rgb(255 255 255/.09));
+--ink:light-dark(#1b1626,#f3eefa);--mute:light-dark(#5b5268,#b8afc8);--line:light-dark(rgb(90 50 130/.1),rgb(255 255 255/.09));
 --lilac:light-dark(#b56ee0,#d6a6f2);--lilac2:light-dark(#efc9fa,rgb(214 166 242/.16));--lilac3:light-dark(#f6e6fd,rgb(214 166 242/.09));--lime:#dff05c;--lime2:light-dark(#9fb12a,#dff05c);--violet:light-dark(#6d34a8,#c9a0f0);
 --c1:light-dark(#8b5cf6,#b69cff);--c2:light-dark(#ff4fa3,#ff7cbd);--c3:light-dark(#9db51c,#dff05c);--c4:light-dark(#3d9bff,#7dbcff);--c5:light-dark(#ff8a3d,#ffad75);--c6:light-dark(#1fbf9f,#5fe0c4);
 --s1:light-dark(#ece4ff,rgb(182 156 255/.13));--s2:light-dark(#ffe0ef,rgb(255 124 189/.13));--s3:light-dark(#f2f8c8,rgb(223 240 92/.11));--s4:light-dark(#dfeeff,rgb(125 188 255/.13));--s5:light-dark(#ffe7d6,rgb(255 173 117/.13));--s6:light-dark(#d9f6ef,rgb(95 224 196/.12));
 --khaki:var(--violet);--khaki2:light-dark(#c9a6e4,#8d6bb0);--pink:var(--lime2);--pink2:var(--lilac);--sage:var(--violet);--amber:var(--lime2);--blush:var(--lilac);--sky:var(--khaki2);--stone:light-dark(#d9cfe3,#4a4057);
---good:light-dark(#4f8a1e,#c7e86a);--bad:light-dark(#c2307a,#ff8fc8);--btn:light-dark(#1b1626,#f3eefa);--btnink:light-dark(#fff,#1b1626);
+--good:light-dark(#2f6410,#c7e86a);--bad:light-dark(#a3195a,#ff9fce);--btn:light-dark(#1b1626,#f3eefa);--btnink:light-dark(#fff,#1b1626);
 --t1:var(--lilac3);--t2:var(--lilac2);--t3:var(--lilac2);--t4:var(--card);--t5:var(--lilac3);--t6:var(--card);--deep:var(--card);
 --shc:light-dark(rgb(120 60 160/.22),rgb(0 0 0/.6));--sh:0 1px 0 var(--glass-hi) inset,0 22px 44px -26px var(--shc),0 2px 8px -4px var(--shc);--sh2:0 30px 70px -24px rgb(60 20 90/.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .btn.pri:hover{opacity:.9}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.pill:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
-input,select,textarea{min-height:44px;padding:0 16px;border-radius:18px;border:1px solid var(--glass-b);background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.05));box-shadow:0 1px 2px rgb(0 0 0/.05) inset}
+input,select,textarea{min-height:44px;padding:0 16px;border-radius:18px;border:1.5px solid light-dark(rgb(90 50 130/.2),rgb(255 255 255/.16));background:light-dark(#fff,rgb(255 255 255/.06));color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.05) inset}
 textarea{padding:10px 13px;min-height:84px;resize:vertical;width:100%}
 .mute{color:var(--mute)}.small{font-size:13px}.mono{font-family:"Geist Mono",monospace}
 .up{color:var(--good)}.down{color:var(--bad)}
@@ -121,7 +121,9 @@ main{max-width:1240px;margin:auto;padding:22px max(3vw,14px) 72px}
 .kpi:nth-child(6n+2) span::before{background:var(--amber)}.kpi:nth-child(6n+3) span::before{background:var(--blush)}.kpi:nth-child(6n+4) span::before{background:var(--sky)}.kpi:nth-child(6n+5) span::before{background:var(--stone)}.kpi:nth-child(6n+6) span::before{background:var(--lilac)}
 .kpi b{display:block;font:500 clamp(20px,2.2vw,26px)/1.2 Geist,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:5px 0 2px}
 .kpi i{font-style:normal;font-size:12.5px;font-weight:500;display:block}
-.dk input,.dk textarea,.dk select{background:rgb(255 255 255/.08);color:#eef2ea;border-color:rgb(255 255 255/.14)}.dk ::placeholder{color:rgb(238 242 234/.45)}.dk select option{color:#1c1c1a}
+::placeholder{color:var(--mute);opacity:.8}.pill .mute{color:inherit!important;opacity:1!important}.tag{color:var(--ink)}
+.seg.s1A{background:var(--s1)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--c1)}.seg.s1B{background:var(--s4)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--c4)}.seg.s1C{background:var(--s5)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--c5)}
+.note{color:light-dark(#9a3f06,#ffbd8f)!important}.prio.p2{background:var(--s1)!important;color:var(--ink)!important}.prio.p3{background:var(--s3)!important;color:var(--ink)!important}select option{color:#1b1626;background:#fff}
 .fig{position:relative;min-height:250px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
 .legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
@@ -687,7 +689,7 @@ function renderReport(){
 }
 
 function countUp(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('main section:not([hidden]) .kpi b').forEach(b=>{const t=b.textContent,m=t.match(/^([^\d]*)([\d\s\u00a0]+(?:[.,]\d+)?)(.*)$/);if(!m)return;const dec=(m[2].split(/[.,]/)[1]||'').length,target=parseFloat(m[2].replace(/[\s\u00a0]/g,'').replace(',','.'));if(!isFinite(target)||target===0)return;const t0=performance.now(),f=new Intl.NumberFormat('uk-UA',{minimumFractionDigits:dec,maximumFractionDigits:dec});const step=n=>{const k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);b.textContent=m[1]+f.format(target*e)+m[3];if(k<1)requestAnimationFrame(step);else b.textContent=t};requestAnimationFrame(step)})}
-const STK={keywords:['kw?','c4'],competitors:['vs','c2'],trends:['hot!','c5'],brief:['ТЗ ✍','c6'],geo:['AI ✦','c3'],donors:['links','c1'],report:['PDF','c2']};
+const STK={keywords:['kw?','c4'],competitors:['vs','c2'],trends:['hot!','c5'],brief:['ТЗ ✍','c6'],geo:['AI ✦','c3'],donors:['links','c6'],report:['PDF','c2']};
 function stickers(v){const sec=document.getElementById('v-'+v),first=sec&&sec.querySelector('.p');if(!first||first.querySelector('.stk'))return;const t=STK[v];if(!t)return;
   first.insertAdjacentHTML('afterbegin','<span class="stk blob" style="right:28px;top:-24px;background:var(--'+t[1]+');color:#1b1626" aria-hidden="true">'+t[0]+'</span><span class="stk spark" style="left:-10px;top:-12px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="var(--c2)"/></svg></span>')}
 /* ---------- app ---------- */
