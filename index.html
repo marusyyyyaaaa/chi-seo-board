@@ -18,6 +18,8 @@
 --bg:light-dark(#f4f3ef,#0c0c0b);--card:light-dark(#ffffff,#161615);--sub:light-dark(#f8f7f4,#1d1d1b);--ink:light-dark(#1c1c1a,#eeede8);--mute:light-dark(#77756d,#8f8d85);
 --line:light-dark(#e6e4de,#272724);--sage:light-dark(#5f7f4e,#a3c08f);--amber:light-dark(#d9772a,#f0a35c);--blush:light-dark(#cf8a83,#e7aaa3);--stone:light-dark(#b9af9c,#cfc6b4);
 --good:light-dark(#3f7a2f,#94d27e);--bad:light-dark(#c0502a,#f2916d);--btn:light-dark(#1c1c1a,#eeede8);--btnink:light-dark(#fff,#111);
+--t1:light-dark(#e6efdd,rgb(163 192 143/.13));--t2:light-dark(#fce7d3,rgb(240 163 92/.13));--t3:light-dark(#f8e0dc,rgb(231 170 163/.13));--t4:light-dark(#dfe9f3,rgb(150 185 215/.13));--t5:light-dark(#efe8da,rgb(207 198 180/.11));--t6:light-dark(#ebe3f5,rgb(185 165 220/.13));
+--sky:light-dark(#4b79a3,#9cc2e4);--lilac:light-dark(#7a5fa8,#c3b0e6);--deep:light-dark(#1d2a21,#16201a);
 --sh:light-dark(0 1px 2px rgb(0 0 0/.04),0 0 0 transparent);--sh2:light-dark(0 12px 32px -16px rgb(0 0 0/.18),0 12px 32px -16px rgb(0 0 0/.6))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -83,6 +85,9 @@ textarea{padding:10px 13px;min-height:84px;resize:vertical;width:100%}
 main{max-width:1240px;margin:auto;padding:22px max(3vw,14px) 72px}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--sh)}
+.p.t1{background:var(--t1);border-color:transparent}.p.t2{background:var(--t2);border-color:transparent}.p.t3{background:var(--t3);border-color:transparent}.p.t4{background:var(--t4);border-color:transparent}.p.t5{background:var(--t5);border-color:transparent}.p.t6{background:var(--t6);border-color:transparent}
+.p.dk{background:var(--deep);border-color:transparent;color:#eef2ea;--ink:#eef2ea;--mute:#a9b5a6;--line:rgb(255 255 255/.12);--card:rgb(255 255 255/.06);--sub:rgb(255 255 255/.06);--good:#a6d98f;--bad:#f4a585;--btn:#eef2ea;--btnink:#1d2a21}
+.p.t1 td,.p.t2 td,.p.t3 td,.p.t4 td,.p.t5 td,.p.t6 td{border-color:rgb(0 0 0/.07)}tbody tr:hover td{background:transparent}
 .s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}
 @media(max-width:960px){.s8,.s4,.s5,.s7{grid-column:span 12}}
 @media(max-width:760px){.s6{grid-column:span 12}.p{padding:16px}.grid{gap:12px}}
@@ -93,11 +98,12 @@ main{max-width:1240px;margin:auto;padding:22px max(3vw,14px) 72px}
 .hero .lede{color:var(--mute);margin:10px 0 18px;max-width:70ch}
 .peb{width:100%;max-width:180px;justify-self:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.peb{display:none}}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.kpi{background:var(--card);padding:13px 15px;outline:1px solid var(--line);outline-offset:-.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--t1);padding:13px 15px;border-radius:12px}.kpi:nth-child(6n+2){background:var(--t2)}.kpi:nth-child(6n+3){background:var(--t3)}.kpi:nth-child(6n+4){background:var(--t4)}.kpi:nth-child(6n+5){background:var(--t5)}.kpi:nth-child(6n+6){background:var(--t6)}
+.dk .kpi{background:rgb(255 255 255/.07)!important}
 .kpi span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute)}
 .kpi span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);flex:none}
-.kpi:nth-child(4n+2) span::before{background:var(--amber)}.kpi:nth-child(4n+3) span::before{background:var(--blush)}.kpi:nth-child(4n+4) span::before{background:var(--stone)}
+.kpi:nth-child(6n+2) span::before{background:var(--amber)}.kpi:nth-child(6n+3) span::before{background:var(--blush)}.kpi:nth-child(6n+4) span::before{background:var(--sky)}.kpi:nth-child(6n+5) span::before{background:var(--stone)}.kpi:nth-child(6n+6) span::before{background:var(--lilac)}
 .kpi b{display:block;font:500 clamp(20px,2.2vw,26px)/1.2 Geist,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:5px 0 2px}
 .kpi i{font-style:normal;font-size:12.5px;font-weight:500;white-space:nowrap}
 .fig{position:relative;min-height:250px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -118,7 +124,7 @@ td a:hover{border-color:var(--ink)}
 .tag.commercial::before,.tag.transactional::before{background:var(--amber)}.tag.informational::before{background:var(--sage)}.tag.navigational::before{background:var(--blush)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .recs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.recs li{padding:13px 15px 13px 34px;border-radius:12px;background:var(--sub);border:1px solid var(--line);position:relative}
+.recs li{padding:13px 15px 13px 34px;border-radius:12px;background:var(--t5);position:relative}.recs li.alert{background:var(--t2)}.recs li.todo{background:var(--t3)}.recs li.good{background:var(--t1)}
 .recs li::before{content:"";position:absolute;left:14px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--stone)}
 .recs li.alert::before{background:var(--amber)}.recs li.good::before{background:var(--sage)}.recs li.todo::before{background:var(--blush)}
 .recs b{display:block;font-weight:600;font-size:14px;margin-bottom:2px}.recs span{font-size:13.5px;color:var(--mute);overflow-wrap:anywhere}
@@ -132,7 +138,8 @@ td a:hover{border-color:var(--ink)}
 .pill[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 .pill .mute{opacity:.75}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.card{padding:16px;border-radius:12px;background:var(--sub);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.card{padding:16px;border-radius:14px;background:var(--t1);display:flex;flex-direction:column;gap:8px}.card:nth-child(6n+2){background:var(--t2)}.card:nth-child(6n+3){background:var(--t3)}.card:nth-child(6n+4){background:var(--t4)}.card:nth-child(6n+5){background:var(--t5)}.card:nth-child(6n+6){background:var(--t6)}
+.card .tag,.card .pill{background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.06));border-color:transparent}
 .card h3{font-size:15px}.card p{margin:0;font-size:13.5px}
 .card .pill{min-height:28px;padding:4px 10px;border-radius:8px;font-size:12.5px;text-align:left;line-height:1.35}
 .err{color:var(--bad);font-size:13.5px;margin:12px 0 0}
@@ -145,11 +152,14 @@ td a:hover{border-color:var(--ink)}
 .list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .list li:last-child{border-bottom:0}
 .list a{text-decoration:none}.list a:hover{text-decoration:underline}
-.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--sub)}
-.h2b{border-left:3px solid var(--sage);padding:2px 0 2px 14px;margin:18px 0 0}
+.box{border-radius:12px;padding:14px 16px;background:var(--t5)}.kv .box:nth-child(1){background:var(--t1)}.kv .box:nth-child(2){background:var(--t2)}.kv .box:nth-child(3){background:var(--t3)}
+.struct{display:grid;gap:12px}.h2b{padding:16px 18px;border-radius:14px;background:var(--t1)}.h2b:nth-child(6n+2){background:var(--t2)}.h2b:nth-child(6n+3){background:var(--t3)}.h2b:nth-child(6n+4){background:var(--t4)}.h2b:nth-child(6n+5){background:var(--t5)}.h2b:nth-child(6n+6){background:var(--t6)}
 .h2b h3{font-size:15px}.h2b .ctx{font-size:13.5px;color:var(--mute);margin:6px 0;overflow-wrap:anywhere}
 .h2b ul{margin:6px 0;padding-left:18px;font-size:14px}
-.cta{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px dashed var(--line);font-size:13.5px}
+.cta{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06));font-size:13.5px}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 7px;border-radius:7px;font:600 12px 'Geist Mono',monospace;color:#fff;background:var(--sage)}.seg.s1B{background:var(--sky)}.seg.s1C{background:var(--amber)}
+.prio{font:600 11px 'Geist Mono',monospace;padding:2px 7px;border-radius:6px;background:var(--deep);color:#eef2ea}.prio.p2{background:var(--amber);color:#fff}.prio.p3{background:var(--stone);color:#1c1c1a}
+.quote{margin:6px 0;padding:8px 12px;border-radius:10px;background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06));font-size:13.5px}
 .note{color:var(--amber);font-size:13px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
@@ -199,7 +209,6 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('seo.'+k))??d}c
 let cfg=store.get('cfg',{repo:'marusyyyyaaaa/seo-monitor',branch:'main',token:''});
 const D={latest:null,history:[],trends:null,kwIndex:[],compIndex:[],briefIndex:[],kw:null,comp:null,brief:null};
 const LOC=[['2840','США'],['2826','Велика Британія'],['2124','Канада'],['2036','Австралія'],['2276','Німеччина'],['2528','Нідерланди']];
-const KIND={blog:'Стаття в блог',service:'Сервісна сторінка',reopt:'Реоптимізація'};
 
 /* ---------- theme ---------- */
 const THEMES=['','light','dark'],TL={'':'системна',light:'світла',dark:'темна'};
@@ -316,20 +325,20 @@ function renderOverview(){
   if(!L){el.innerHTML='<div class="p empty">Даних поки немає. Натисніть «Оновити» — перший збір триває 3–4 хвилини.</div>';return}
   const g=L.gsc||{},a=L.ga4||{},c=L.clarity||{},gt=(g.totals||{}).all,at=a.totals,pr=L.period||{};
   let h='<div class="grid">';
-  h+='<div class="p s12 hero"><div><h1>'+headline(L)+'</h1><p class="lede">'+esc(pr.start)+' — '+esc(pr.end)+' порівняно з попередніми '+esc(pr.days||28)+' днями. Запити й позиції — по США.</p><div class="kpis">'+
+  h+='<div class="p s12 hero dk"><div><h1>'+headline(L)+'</h1><p class="lede">'+esc(pr.start)+' — '+esc(pr.end)+' порівняно з попередніми '+esc(pr.days||28)+' днями. Запити й позиції — по США.</p><div class="kpis">'+
     (gt?kpi('Кліки з Google',gt.cur.clicks,gt.prev.clicks)+kpi('Покази',gt.cur.impressions,gt.prev.impressions)+kpi('CTR',gt.cur.ctr,gt.prev.ctr,{pct:1})+kpi('Середня позиція',gt.cur.position,gt.prev.position,{invert:1}):'')+
     (at?kpi('Сесії GA4',at.cur.sessions,at.prev.sessions)+kpi('Користувачі',at.cur.totalUsers,at.prev.totalUsers)+kpi('Залученість',at.cur.engagementRate,at.prev.engagementRate,{pct:1})+(a.has_key_events?kpi('Ключові події',at.cur.keyEvents,at.prev.keyEvents):''):'')+
     '</div>'+errs(L.errors)+'</div>'+PEB+'</div>';
   h+='<div class="p s8">'+hd('Кліки та сесії по днях')+'<div class="fig" id="chMain"><svg></svg></div><div class="legend"><span><b style="background:var(--sage)"></b>Кліки з Google</span><span><b style="background:var(--amber)"></b>Сесії GA4</span><span>кожна лінія у власному масштабі</span></div></div>';
-  h+='<div class="p s4">'+hd('Канали трафіку')+channels(a.channels)+'</div>';
+  h+='<div class="p s4 t5">'+hd('Канали трафіку')+channels(a.channels)+'</div>';
   h+='<div class="p s12">'+hd('Що зробити','Автоматичні правила: падіння кліків, низький CTR, позиції 8–20, низька залученість, rage-кліки.')+recs(L.recommendations)+'</div>';
   h+='<div class="p s12">'+hd('Запити')+'<div class="pills" id="qTabs">'+[['striking_distance','За крок від топ-10'],['new','Нові'],['growing','Ростуть'],['movers_up','Позиції ↑'],['movers_down','Позиції ↓'],['top_queries','Топ за кліками']].map(([k,t],i)=>'<button class="pill" data-k="'+k+'" aria-pressed="'+!i+'">'+t+' <span class="mute">'+((g[k]||[]).length)+'</span></button>').join('')+'</div><div id="qTable"></div></div>';
   h+='<div class="p s6">'+hd('Сторінки в пошуку')+table([{h:'Сторінка',f:r=>link(r.page)},{h:'Кліки',k:'clicks',n:1},{h:'Δ',n:1,f:r=>chg(r.clicks_change)},{h:'CTR',n:1,f:r=>r.ctr+'%'}],(g.top_pages||[]).slice(0,12))+'</div>';
   h+='<div class="p s6">'+hd('Сторінки за сесіями (GA4)')+table([{h:'Шлях',f:r=>esc(r.path)},{h:'Сесії',k:'sessions',n:1},{h:'Δ',n:1,f:r=>chg(r.change)},{h:'Залуч.',n:1,f:r=>r.engagementRate+'%'}],(a.top_pages||[]).slice(0,12))+'</div>';
-  h+='<div class="p s6">'+hd('Низький CTR при великих показах')+table([{h:'Сторінка',f:r=>link(r.page)},{h:'Покази',k:'impressions',n:1},{h:'CTR',n:1,f:r=>r.ctr+'%'}],g.low_ctr_pages,'Таких сторінок немає')+'</div>';
-  h+='<div class="p s6">'+hd('Втрачають кліки')+table([{h:'Сторінка',f:r=>link(r.page)},{h:'Було',k:'prev_clicks',n:1},{h:'Стало',k:'clicks',n:1}],g.losing_pages,'Таких сторінок немає')+'</div>';
-  h+='<div class="p s12">'+hd('Поведінка на сайті — Microsoft Clarity')+clarity(c)+'</div>';
-  h+='<div class="p s12 md">'+hd('Аналіз Claude','Англійською — для SEO-команди й контенту.')+(L.analysis?md(L.analysis):'<p class="empty">Аналіз не отримано</p>')+'</div>';
+  h+='<div class="p s6 t3">'+hd('Низький CTR при великих показах')+table([{h:'Сторінка',f:r=>link(r.page)},{h:'Покази',k:'impressions',n:1},{h:'CTR',n:1,f:r=>r.ctr+'%'}],g.low_ctr_pages,'Таких сторінок немає')+'</div>';
+  h+='<div class="p s6 t2">'+hd('Втрачають кліки')+table([{h:'Сторінка',f:r=>link(r.page)},{h:'Було',k:'prev_clicks',n:1},{h:'Стало',k:'clicks',n:1}],g.losing_pages,'Таких сторінок немає')+'</div>';
+  h+='<div class="p s12 t4">'+hd('Поведінка на сайті — Microsoft Clarity')+clarity(c)+'</div>';
+  h+='<div class="p s12 md t6">'+hd('Аналіз Claude','Англійською — для SEO-команди й контенту.')+(L.analysis?md(L.analysis):'<p class="empty">Аналіз не отримано</p>')+'</div>';
   h+='</div>';el.innerHTML=h;
   if(g.series&&g.series.length){
     const gs=g.series,gm=new Map((a.series||[]).map(s=>[s.date,s.sessions]));
@@ -371,7 +380,7 @@ function clarity(c){
 /* ---------- Keywords ---------- */
 function renderKeywords(){
   const el=$('#v-keywords');
-  el.innerHTML='<div class="grid"><div class="p s12">'+hd('Дослідження ключового слова','Обсяг, складність, інтент, тренд за 12 місяців, пов’язані запити, «Люди також питають», топ-10 Google і наша позиція. ~1 хв, ~$0.05 DataForSEO.')+
+  el.innerHTML='<div class="grid"><div class="p s12 t1">'+hd('Дослідження ключового слова','Обсяг, складність, інтент, тренд за 12 місяців, пов’язані запити, «Люди також питають», топ-10 Google і наша позиція. ~1 хв, ~$0.05 DataForSEO.')+
     '<form class="row" id="kwForm"><input id="kwIn" placeholder="наприклад, ai agent development" required maxlength="120" aria-label="Ключове слово"><select id="kwLoc" aria-label="Країна">'+LOC.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button class="btn pri" id="kwBtn">Дослідити</button></form>'+
     (D.kwIndex.length?'<p class="small mute" style="margin:16px 0 8px">Попередні запити</p><div class="pills" id="kwHist">'+D.kwIndex.slice(0,30).map(k=>'<button class="pill" data-id="'+esc(k.id)+'">'+esc(k.keyword)+' <span class="mute">'+fmt(k.volume)+'</span></button>').join('')+'</div>':'')+
     '</div><div class="s12" id="kwOut"></div></div>';
@@ -385,15 +394,15 @@ function renderKeywords(){
 function showKw(){
   const o=$('#kwOut'),k=D.kw;if(!k){o.innerHTML='';return}
   const s=k.seed||{},i=k.insight||{},serp=k.serp||{};
-  let h='<div class="grid"><div class="p s12">'+hd('«'+esc(k.keyword)+'»','<span class="mono small">'+esc(k.country)+' · '+esc((k.generated_at||'').slice(0,16).replace('T',' '))+' UTC</span>',
+  let h='<div class="grid"><div class="p s12 dk">'+hd('«'+esc(k.keyword)+'»','<span class="mono small">'+esc(k.country)+' · '+esc((k.generated_at||'').slice(0,16).replace('T',' '))+' UTC</span>',
     '<button class="btn noprint" id="kwBrief">Створити ТЗ за цим ключем</button>')+
     '<div class="kpis"><div class="kpi"><span>Запитів на місяць</span><b>'+fmt(s.volume)+'</b></div><div class="kpi"><span>Складність (KD)</span><b>'+fmt(s.kd)+'</b></div><div class="kpi"><span>CPC</span><b>'+(s.cpc!=null?'$'+s.cpc:'—')+'</b></div><div class="kpi"><span>Конкуренція в рекламі</span><b>'+fmt(s.competition)+'</b></div><div class="kpi"><span>Інтент</span><b style="font-size:16px">'+intent(s.intent)+'</b></div><div class="kpi"><span>Тренд 12 міс.</span><b>'+(spark((s.trend||[]).map(t=>t.v))||'—')+'</b></div></div>'+errs(k.errors)+'</div>';
-  if(i.intent)h+='<div class="p s7">'+hd('Що шукає людина')+'<p style="margin:0 0 14px">'+esc(i.intent)+'</p><h3 style="margin-bottom:6px">Хто у видачі</h3><p style="margin:0">'+esc(i.serp_reading)+'</p>'+(i.priority?'<p style="margin:14px 0 0"><span class="tag '+(i.priority==='high'?'commercial':'informational')+'">пріоритет: '+esc(i.priority)+'</span> <span class="small mute">'+esc(i.priority_reason)+'</span></p>':'')+'</div>';
-  if(i.content_idea)h+='<div class="p s5">'+hd('Ідея контенту')+'<p style="margin:0 0 6px"><b>'+esc(i.content_idea.title)+'</b></p><p class="small mute" style="margin:0 0 8px">'+esc(i.content_idea.format)+' · '+esc(i.content_idea.angle)+'</p><ul style="margin:0;padding-left:18px">'+(i.content_idea.h2||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  if(i.intent)h+='<div class="p s7 t4">'+hd('Що шукає людина')+'<p style="margin:0 0 14px">'+esc(i.intent)+'</p><h3 style="margin-bottom:6px">Хто у видачі</h3><p style="margin:0">'+esc(i.serp_reading)+'</p>'+(i.priority?'<p style="margin:14px 0 0"><span class="tag '+(i.priority==='high'?'commercial':'informational')+'">пріоритет: '+esc(i.priority)+'</span> <span class="small mute">'+esc(i.priority_reason)+'</span></p>':'')+'</div>';
+  if(i.content_idea)h+='<div class="p s5 t2">'+hd('Ідея контенту')+'<p style="margin:0 0 6px"><b>'+esc(i.content_idea.title)+'</b></p><p class="small mute" style="margin:0 0 8px">'+esc(i.content_idea.format)+' · '+esc(i.content_idea.angle)+'</p><ul style="margin:0;padding-left:18px">'+(i.content_idea.h2||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   h+='<div class="p s12">'+hd('Наш сайт за цим запитом','Search Console, 28 днів')+table([{h:'Запит',f:r=>esc(r.query)},{h:'Сторінка',f:r=>link(r.page)},{h:'Позиція',k:'position',n:1},{h:'Покази',k:'impressions',n:1},{h:'Кліки',k:'clicks',n:1}],k.ours,'chisw.com поки не показується за цим запитом')+'</div>';
   if(i.clusters&&i.clusters.length)h+='<div class="p s12">'+hd('Групи пов’язаних запитів')+'<div class="cards">'+i.clusters.map(c=>'<div class="card"><h3>'+esc(c.name)+'</h3>'+intent(c.intent)+'<div class="tags">'+(c.keywords||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div></div>').join('')+'</div></div>';
   h+='<div class="p s7">'+hd('Пов’язані запити')+table([{h:'Запит',f:r=>esc(r.keyword)},{h:'Обсяг',k:'volume',n:1},{h:'KD',k:'kd',n:1},{h:'Інтент',f:r=>intent(r.intent)}],(k.related||[]).slice(0,40))+'</div>';
-  h+='<div class="p s5">'+hd('Топ-10 Google')+table([{h:'#',k:'pos',n:1},{h:'Сайт',f:r=>link(r.url)}],serp.organic,'Немає даних — перевірте баланс DataForSEO')+(serp.paa&&serp.paa.length?'<h3 style="margin:16px 0 6px">Люди також питають</h3><ul style="margin:0;padding-left:18px">'+serp.paa.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':'')+'</div></div>';
+  h+='<div class="p s5 t5">'+hd('Топ-10 Google')+table([{h:'#',k:'pos',n:1},{h:'Сайт',f:r=>link(r.url)}],serp.organic,'Немає даних — перевірте баланс DataForSEO')+(serp.paa&&serp.paa.length?'<h3 style="margin:16px 0 6px">Люди також питають</h3><ul style="margin:0;padding-left:18px">'+serp.paa.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':'')+'</div></div>';
   o.innerHTML=h;
   $('#kwBrief').onclick=()=>{store.set('prefillBrief',{topic:(i.content_idea||{}).title||k.keyword,keyword:k.keyword});location.hash='brief'};
 }
@@ -401,15 +410,17 @@ function showKw(){
 /* ---------- Competitors ---------- */
 function renderCompetitors(){
   const el=$('#v-competitors'),L=D.latest||{},C=L.competitors||{};
-  const np=C.new_pages||{},themes=C.themes||[];
-  let h='<div class="grid"><div class="p s12">'+hd('Що зараз публікують конкуренти','Щодня: '+(C.tracked||[]).length+' доменів, нові й оновлені сторінки з sitemap за 14 днів, групування Claude.')+
+  const np=C.new_pages||{},themes=C.themes||[],tracked=(C.tracked||[]).map(x=>typeof x==='string'?{domain:x,reason:''}:x);
+  let h='<div class="grid"><div class="p s12">'+hd('Що зараз публікують конкуренти','Щодня: '+tracked.length+' доменів, нові й оновлені сторінки з sitemap за 14 днів, групування Claude.')+
     (themes.length?'<div class="cards">'+themes.map(t=>'<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(t.theme)+'</h3><span class="tag">'+fmt(t.count)+' стор.</span></div><p>'+esc(t.summary)+'</p><p class="small mute">'+(t.domains||[]).map(esc).join(', ')+'</p>'+(t.chi_action?'<p class="small"><b>Нам:</b> '+esc(t.chi_action)+'</p>':'')+'</div>').join('')+'</div>':'<p class="empty">Тем поки немає</p>')+'</div>';
-  h+='<div class="p s12">'+hd('Аналіз одного конкурента','Тематичні кластери, ключі, де він у топ-10, а ми ні, розділи сайту та свіжі сторінки. 1–3 хв, ~$0.15 DataForSEO.')+
-    '<form class="row" id="cForm"><input id="cIn" list="cList" placeholder="epam.com" required maxlength="80" aria-label="Домен конкурента"><datalist id="cList">'+(C.tracked||[]).map(d=>'<option value="'+esc(d)+'">').join('')+'</datalist><button class="btn pri" id="cBtn">Аналізувати</button></form>'+
+  h+='<div class="p s12 t4">'+hd('Аналіз одного конкурента','Тематичні кластери, ключі, де він у топ-10, а ми ні, розділи сайту та свіжі сторінки. 1–3 хв, ~$0.15 DataForSEO.')+
+    '<form class="row" id="cForm"><input id="cIn" list="cList" placeholder="epam.com" required maxlength="80" aria-label="Домен конкурента"><datalist id="cList">'+tracked.map(d=>'<option value="'+esc(d.domain)+'">').join('')+'</datalist><button class="btn pri" id="cBtn">Аналізувати</button></form>'+
     (D.compIndex.length?'<p class="small mute" style="margin:16px 0 8px">Попередні аналізи</p><div class="pills" id="cHist">'+D.compIndex.slice(0,30).map(c=>'<button class="pill" data-id="'+esc(c.id)+'">'+esc(c.domain)+' <span class="mute">'+esc(c.date)+'</span></button>').join('')+'</div>':'')+'</div><div class="s12" id="cOut"></div>';
   const doms=Object.keys(np);
+  h+='<div class="p s12 t5">'+hd('Кого відстежуємо',tracked.length+' конкурентів · клік — аналіз домену')+'<div class="tags" id="trk">'+tracked.map(d=>'<button class="pill" data-d="'+esc(d.domain)+'" title="'+esc(d.reason)+'"><b>'+esc(d.domain)+'</b>'+(d.reason?' <span class="mute">· '+esc(d.reason)+'</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="p s12">'+hd('Нові сторінки конкурентів')+(doms.length?table([{h:'Дата',k:'date'},{h:'Домен',k:'d'},{h:'Сторінка',f:r=>link(r.url)}],doms.flatMap(d=>np[d].map(p=>({...p,d}))).sort((a,b)=>a.date<b.date?1:-1).slice(0,80)):'<p class="empty">Нових сторінок не знайдено</p>')+'</div></div>';
   el.innerHTML=h;
+  $('#trk').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('#cIn').value=b.dataset.d;$('#cIn').scrollIntoView({behavior:'smooth',block:'center'});$('#cIn').focus()});
   $('#cForm').addEventListener('submit',async e=>{e.preventDefault();const d=$('#cIn').value.trim();if(!d)return;const id=rid();const b=$('#cBtn');b.disabled=true;
     try{await dispatch('seo-competitor.yml',{domain:d,request_id:id});await watch('seo-competitor.yml',id,'Конкурент '+d);D.comp=await readJSON('competitors/'+id+'.json');D.compIndex=await readJSON('competitors/index.json')||D.compIndex;status('');renderCompetitors()}
     catch(err){status(err.message,1)}finally{b.disabled=false}});
@@ -419,81 +430,110 @@ function renderCompetitors(){
 function showComp(){
   const o=$('#cOut'),c=D.comp;if(!c){o.innerHTML='';return}
   const v=c.visibility||{},i=c.insight||{},sec=(c.sections||{}).sub||[];const smax=Math.max(1,...sec.map(s=>s.pages));
-  let h='<div class="grid"><div class="p s12">'+hd(esc(c.domain),esc(i.summary||''))+
+  let h='<div class="grid"><div class="p s12 dk">'+hd(esc(c.domain),esc(i.summary||''))+
     '<div class="kpis"><div class="kpi"><span>Ключів у топ-20 (США)</span><b>'+fmt(v.total)+'</b></div><div class="kpi"><span>Позиції 1–3</span><b>'+fmt(v.pos_1_3)+'</b></div><div class="kpi"><span>Позиції 4–10</span><b>'+fmt(v.pos_4_10)+'</b></div><div class="kpi"><span>Оцінка трафіку/міс.</span><b>'+fmt(v.etv)+'</b></div><div class="kpi"><span>Сторінок у sitemap</span><b>'+fmt(c.sitemap_pages)+'</b></div><div class="kpi"><span>Ключів-розривів</span><b>'+fmt((c.gap||[]).length)+'</b></div></div>'+errs(c.errors)+'</div>';
   if(i.clusters)h+='<div class="p s12">'+hd('Тематичні кластери')+'<div class="cards">'+i.clusters.map(k=>'<div class="card"><h3>'+esc(k.name)+'</h3><div class="row" style="gap:8px">'+intent(k.intent)+(k.volume?'<span class="small"><b>'+fmt(k.volume)+'</b> запитів/міс.</span>':'')+(k.gap_keywords&&k.gap_keywords.length?'<span class="small down">'+k.gap_keywords.length+' розрив</span>':'')+'</div><div class="tags">'+(k.keywords||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>'+(k.note?'<p class="small mute">'+esc(k.note)+'</p>':'')+'</div>').join('')+'</div></div>';
-  if(i.chi_moves)h+='<div class="p s12">'+hd('Що робити CHI',esc(i.recent_focus||''))+'<ul class="recs">'+i.chi_moves.map(x=>'<li class="todo"><span style="color:var(--ink)">'+esc(x)+'</span></li>').join('')+'</ul></div>';
+  if(i.chi_moves)h+='<div class="p s12 t1">'+hd('Що робити CHI',esc(i.recent_focus||''))+'<ul class="recs">'+i.chi_moves.map(x=>'<li class="todo"><span style="color:var(--ink)">'+esc(x)+'</span></li>').join('')+'</ul></div>';
   h+='<div class="p s7">'+hd('Розрив: вони в топ-10, нас немає в топ-20')+table([{h:'Запит',f:r=>esc(r.keyword)},{h:'Обсяг',k:'volume',n:1},{h:'Їхня поз.',k:'pos',n:1},{h:'Наша',n:1,f:r=>r.our_pos?fmt(r.our_pos):'—'}],(c.gap||[]).slice(0,40),'Розривів не знайдено або немає даних DataForSEO')+'</div>';
-  h+='<div class="p s5">'+hd('Розділи сайту')+(sec.length?sec.slice(0,18).map(s=>'<div style="margin:0 0 10px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="small">/'+esc(s.section)+'</span><span class="small mono">'+fmt(s.pages)+'</span></div><div class="meter" style="width:'+Math.max(2,s.pages/smax*100)+'%"></div></div>').join(''):'<p class="empty">Sitemap не знайдено</p>')+'</div>';
+  h+='<div class="p s5 t5">'+hd('Розділи сайту')+(sec.length?sec.slice(0,18).map(s=>'<div style="margin:0 0 10px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="small">/'+esc(s.section)+'</span><span class="small mono">'+fmt(s.pages)+'</span></div><div class="meter" style="width:'+Math.max(2,s.pages/smax*100)+'%"></div></div>').join(''):'<p class="empty">Sitemap не знайдено</p>')+'</div>';
   h+='<div class="p s12">'+hd('Свіжі сторінки (60 днів)')+table([{h:'Дата',k:'date'},{h:'Сторінка',f:r=>link(r.url)}],c.recent_pages)+'</div></div>';
   o.innerHTML=h;
 }
 
 /* ---------- Trends ---------- */
+const SEGN={'1A':'Connected devices','1B':'Device data / AI','1C':'Commercial systems'};
 function renderTrends(){
   const el=$('#v-trends'),T=D.trends;
   if(!T){el.innerHTML='<div class="p empty">Трендів поки немає. Вони збираються разом із щоденним оновленням — натисніть «Оновити».</div>';return}
-  const th=T.themes||[],topics=Object.keys(T.news||{});
-  let h='<div class="grid"><div class="p s12">'+hd('Про що говорять цього тижня','Google News за нашими темами, Google Trends США та Hacker News. Claude групує їх у тренди з ідеями для контенту. Оновлено '+esc((T.generated_at||'').slice(0,10))+'.')+
-    (th.length?'<div class="cards">'+th.map((t,ix)=>'<div class="card"><div class="row" style="justify-content:space-between"><span class="heat" title="Гарячість '+esc(t.heat)+'/5">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=(t.heat||0)?'on':'')+'"></i>').join('')+'</span><span class="small mute">'+(t.topics||[]).map(esc).join(', ')+'</span></div><h3>'+esc(t.trend)+'</h3><p class="mute">'+esc(t.why_now)+'</p>'+
+  const th=T.themes||[],topics=Object.keys(T.news||{}),icp=T.icp||[];
+  let h='<div class="grid"><div class="p s12 dk">'+hd('Про що говорять цього тижня','Google News за нашими темами та темами ICP, Google Trends США і Hacker News → Claude групує в тренди з ідеями для контенту. Оновлено '+esc((T.generated_at||'').slice(0,10))+'.')+
+    '<div class="kpis"><div class="kpi"><span>Трендів</span><b>'+th.length+'</b></div><div class="kpi"><span>ICP-сигналів</span><b>'+icp.length+'</b></div><div class="kpi"><span>Новин проаналізовано</span><b>'+Object.values(T.news||{}).concat(Object.values(T.icp_news||{})).reduce((a,b)=>a+b.length,0)+'</b></div><div class="kpi"><span>Гарячих (4–5)</span><b>'+th.filter(t=>(t.heat||0)>=4).length+'</b></div></div>'+errs(T.errors)+'</div>';
+  h+='<div class="p s12">'+hd('Тренди')+(th.length?'<div class="cards">'+th.map((t,ix)=>'<div class="card"><div class="row" style="justify-content:space-between"><span class="heat" title="Гарячість '+esc(t.heat)+'/5">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=(t.heat||0)?'on':'')+'"></i>').join('')+'</span>'+(t.icp_segment?'<span class="seg s'+esc(t.icp_segment)+'" title="ICP '+esc(SEGN[t.icp_segment]||'')+'">'+esc(t.icp_segment)+'</span>':'')+'</div><h3>'+esc(t.trend)+'</h3><p class="mute">'+esc(t.why_now)+'</p>'+
       (t.article_idea?'<p><b>Ідея статті:</b> '+esc(t.article_idea)+'</p>':'')+'<div class="tags">'+(t.keywords||[]).map(k=>'<button class="pill" data-kw="'+esc(k)+'" title="Дослідити ключ">'+esc(k)+'</button>').join('')+'</div>'+
-      '<div class="row noprint" style="margin-top:auto"><button class="btn" data-brief="'+ix+'">Створити ТЗ</button></div></div>').join('')+'</div>':'<p class="empty">Claude не сформував трендів</p>')+errs(T.errors)+'</div>';
-  h+='<div class="p s6">'+hd('Новини за темами')+'<div class="pills" id="nTabs">'+topics.map((t,i)=>'<button class="pill" data-t="'+esc(t)+'" aria-pressed="'+!i+'">'+esc(t)+'</button>').join('')+'</div><div id="nList"></div></div>';
-  h+='<div class="p s6">'+hd('Google Trends — США сьогодні')+(T.google_trending&&T.google_trending.length?'<ul class="list">'+T.google_trending.slice(0,12).map(t=>'<li><div class="row" style="justify-content:space-between"><b>'+esc(t.query)+'</b><span class="small mono mute">'+esc(t.traffic||'')+'</span></div>'+(t.news?'<span class="small mute">'+esc(t.news)+'</span>':'')+'</li>').join('')+'</ul>':'<p class="empty">Немає даних</p>')+'</div>';
-  h+='<div class="p s12">'+hd('Hacker News — головна')+(T.hacker_news&&T.hacker_news.length?'<ul class="list">'+T.hacker_news.slice(0,15).map(n=>'<li class="row" style="justify-content:space-between"><span>'+link(n.url,n.title)+'</span><span class="small mono mute">'+fmt(n.points)+' ▲ · '+link(n.discussion,fmt(n.comments)+' коментарів')+'</span></li>').join('')+'</ul>':'<p class="empty">Немає даних</p>')+'</div></div>';
+      '<div class="row noprint" style="margin-top:auto"><button class="btn" data-brief="t'+ix+'">Створити ТЗ</button></div></div>').join('')+'</div>':'<p class="empty">Claude не сформував трендів</p>')+'</div>';
+  h+='<div class="p s12 t1">'+hd('ICP-сигнали · виробники медичних пристроїв','1A — connected devices, 1B — дані пристроїв / AI, 1C — комерційні системи. Кут для аутрічу дотримується правил із матриці: без ISO 13485 / IEC 62304, AI-кейси — лише через Blackthorn AI.')+
+    (icp.length?'<div class="cards">'+icp.map((s,ix)=>'<div class="card white"><div class="row" style="gap:8px"><span class="seg s'+esc(s.segment)+'">'+esc(s.segment)+'</span><span class="small mute">'+esc(SEGN[s.segment]||'')+'</span></div><h3>'+esc(s.signal)+'</h3><p class="small"><b>Тригер:</b> '+esc(s.trigger)+'</p><p class="small mute">'+esc(s.why_it_matters)+'</p>'+
+      (s.sales_angle?'<div class="quote">'+esc(s.sales_angle)+'</div>':'')+(s.content_idea?'<p class="small"><b>Контент:</b> '+esc(s.content_idea)+'</p>':'')+'<p class="small mute">'+esc(s.url_hint||'')+(s.headline?' · '+esc(s.headline):'')+'</p>'+
+      '<div class="row noprint" style="margin-top:auto"><button class="btn" data-brief="i'+ix+'">Створити ТЗ</button></div></div>').join('')+'</div>':'<p class="empty">Цього тижня релевантних сигналів не знайдено</p>')+'</div>';
+  const allNews={...(T.news||{}),...(T.icp_news||{})},nt=Object.keys(allNews);
+  h+='<div class="p s6">'+hd('Новини за темами')+'<div class="pills" id="nTabs">'+nt.map((t,i)=>'<button class="pill" data-t="'+esc(t)+'" aria-pressed="'+!i+'">'+esc(t)+'</button>').join('')+'</div><div id="nList"></div></div>';
+  h+='<div class="p s6 t5">'+hd('Google Trends — США сьогодні')+(T.google_trending&&T.google_trending.length?'<ul class="list">'+T.google_trending.slice(0,12).map(t=>'<li><div class="row" style="justify-content:space-between"><b>'+esc(t.query)+'</b><span class="small mono mute">'+esc(t.traffic||'')+'</span></div>'+(t.news?'<span class="small mute">'+esc(t.news)+'</span>':'')+'</li>').join('')+'</ul>':'<p class="empty">Немає даних</p>')+'</div>';
+  h+='<div class="p s12 t4">'+hd('Hacker News — головна')+(T.hacker_news&&T.hacker_news.length?'<ul class="list">'+T.hacker_news.slice(0,15).map(n=>'<li class="row" style="justify-content:space-between"><span>'+link(n.url,n.title)+'</span><span class="small mono mute">'+fmt(n.points)+' ▲ · '+link(n.discussion,fmt(n.comments)+' коментарів')+'</span></li>').join('')+'</ul>':'<p class="empty">Немає даних</p>')+'</div></div>';
   el.innerHTML=h;
-  const nt=$('#nTabs');const show=t=>{nt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));const it=(T.news||{})[t]||[];
+  const nb=$('#nTabs');const show=t=>{nb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));const it=allNews[t]||[];
     $('#nList').innerHTML=it.length?'<ul class="list">'+it.map(n=>'<li>'+link(n.url,n.title)+'<div class="small mute">'+esc(n.source)+' · '+esc(n.date)+'</div></li>').join('')+'</ul>':'<p class="empty">Немає новин</p>'};
-  if(nt){nt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});if(topics.length)show(topics[0])}
+  if(nb){nb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});if(nt.length)show(nt[0])}
   el.querySelectorAll('[data-kw]').forEach(b=>b.onclick=()=>{store.set('prefillKw',b.dataset.kw);location.hash='keywords'});
-  el.querySelectorAll('[data-brief]').forEach(b=>b.onclick=()=>{const t=th[+b.dataset.brief];store.set('prefillBrief',{topic:t.article_idea||t.trend,keyword:(t.keywords||[])[0]||''});location.hash='brief'});
+  el.querySelectorAll('[data-brief]').forEach(b=>b.onclick=()=>{const k=b.dataset.brief,ix=+k.slice(1),t=k[0]==='t'?th[ix]:icp[ix];
+    store.set('prefillBrief',k[0]==='t'?{topic:t.article_idea||t.trend,keyword:(t.keywords||[])[0]||''}:{topic:t.content_idea||t.signal,keyword:(t.keywords||[])[0]||'',notes:'ICP '+t.segment+': '+t.signal+'. Trigger: '+t.trigger});location.hash='brief'});
 }
 
 /* ---------- Brief (ТЗ) ---------- */
+const KIND={auto:'Автовизначення',blog:'Стаття в блог',service:'Сервісна сторінка',reopt:'Реоптимізація',case:'Кейс-стаді'};
+const SRC={'search console':'Search Console',trends:'Тренди',competitors:'Конкуренти',icp:'ICP'};
+async function genBrief(inp,label,btn){
+  const id=rid();if(btn)btn.disabled=true;
+  try{await dispatch('seo-brief.yml',{...inp,request_id:id});await watch('seo-brief.yml',id,'ТЗ «'+label.slice(0,50)+'»');D.brief=await readJSON('briefs/'+id+'.json');D.briefIndex=await readJSON('briefs/index.json')||D.briefIndex;status('');renderBrief()}
+  catch(err){status(err.message,1)}finally{if(btn)btn.disabled=false}
+}
 function renderBrief(){
-  const el=$('#v-brief');
-  el.innerHTML='<div class="grid"><div class="p s12">'+hd('Генерація ТЗ','ТЗ у форматі ваших прикладів: ключі, LSI, обсяг, URL, Title, Meta, H1, структура H2/H3 з контекстом, джерелами 2025–2026 і CTA, FAQ, перелінковка, зображення, мікророзмітка. Текст ТЗ — англійською, коментарі до реоптимізації — українською. 4–8 хв, ~$0.3–0.8.')+
-    '<form class="form" id="bForm"><label>Тип сторінки<select id="bKind">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>'+
-    '<label>Головний ключ<input id="bKw" placeholder="enterprise ai agent deployment" maxlength="120"></label>'+
-    '<label class="full">Тема / робочий H1<input id="bTopic" required placeholder="Enterprise AI Agent Deployment: Requirements, Strategies, and Best Practices" maxlength="200"></label>'+
-    '<label class="full" id="bUrlL"><span>URL сторінки <span id="bUrlHint">(необов’язково для нової сторінки)</span></span><input id="bUrl" type="url" placeholder="https://chisw.com/blog/…" maxlength="300"></label>'+
-    '<label class="full">Побажання до ТЗ<textarea id="bNotes" maxlength="1500" placeholder="Наприклад: акцент на CTO фінтех-компаній, додати порівняльну таблицю, 3 CTA на консультацію"></textarea></label>'+
-    '<div class="full row"><button class="btn pri" id="bBtn">Згенерувати ТЗ</button><span class="small mute">Генерація йде у фоні — сторінку можна не закривати, результат з’явиться тут.</span></div></form>'+
-    (D.briefIndex.length?'<p class="small mute" style="margin:18px 0 8px">Попередні ТЗ</p><div class="pills" id="bHist">'+D.briefIndex.slice(0,40).map(b=>'<button class="pill" data-id="'+esc(b.id)+'">'+esc(b.topic||b.keyword)+' <span class="mute">'+esc(b.date)+'</span></button>').join('')+'</div>':'')+
-    '</div><div class="s12" id="bOut"></div></div>';
-  const kind=$('#bKind'),hint=()=>{const r=kind.value==='reopt';$('#bUrl').required=r;$('#bUrlHint').textContent=r?'(обов’язково — сторінка, яку оптимізуємо)':'(необов’язково для нової сторінки)'};kind.onchange=hint;
-  const pre=store.get('prefillBrief',null);if(pre){$('#bTopic').value=pre.topic||'';$('#bKw').value=pre.keyword||'';store.set('prefillBrief',null)}
-  $('#bForm').addEventListener('submit',async e=>{e.preventDefault();const id=rid(),b=$('#bBtn');b.disabled=true;
-    const inp={kind:kind.value,topic:$('#bTopic').value.trim(),keyword:$('#bKw').value.trim(),url:$('#bUrl').value.trim(),notes:$('#bNotes').value.trim(),request_id:id};
-    try{await dispatch('seo-brief.yml',inp);await watch('seo-brief.yml',id,'ТЗ «'+inp.topic.slice(0,50)+'»');D.brief=await readJSON('briefs/'+id+'.json');D.briefIndex=await readJSON('briefs/index.json')||D.briefIndex;status('');renderBrief()}
-    catch(err){status(err.message,1)}finally{b.disabled=false}});
-  const hb=$('#bHist');if(hb)hb.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;status('Завантажую…');try{D.brief=await readJSON('briefs/'+b.dataset.id+'.json');status('');showBrief()}catch(err){status(err.message,1)}});
+  const el=$('#v-brief'),ideas=((D.ideas||{}).ideas)||[];
+  el.innerHTML='<div class="grid"><div class="p s12 dk">'+hd('Генерація ТЗ','Достатньо теми або URL — тип сторінки, ключі, структуру, джерела 2025–2026 і перелінковку Claude визначить сам. Формат — як у ваших прикладах. Текст ТЗ англійською, коментарі для реоптимізації й кейсів — українською. 3–6 хв, ~$0.3–0.8.')+
+    '<form class="form" id="bForm"><label class="full">Тема, робочий H1 або URL сторінки<input id="bTopic" required maxlength="300" placeholder="Enterprise AI Agent Deployment  ·  або  https://chisw.com/case-studies/…"></label>'+
+    '<label>Тип<select id="bKind">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>'+
+    '<label>Головний ключ <span>(необов’язково)</span><input id="bKw" placeholder="Claude підбере сам" maxlength="120"></label>'+
+    '<label class="full"><span id="bNotesL">Побажання (необов’язково)</span><textarea id="bNotes" maxlength="3000" placeholder="Акценти, аудиторія, кількість CTA… Для кейсу — факти: клієнт, задача, команда, стек, цифри"></textarea></label>'+
+    '<div class="full row"><button class="btn pri" id="bBtn">Згенерувати ТЗ</button><span class="small mute">Працює у фоні — результат з’явиться тут.</span></div></form></div>';
+  el.innerHTML+='';
+  let h='<div class="p s12">'+hd('Ідеї ТЗ від Claude','Щодня з позицій 8–20, нових запитів, сторінок зі слабким CTR, конкурентів, трендів і ICP. Щопонеділка 2 найкращі генеруються автоматично.',
+    '<button class="btn noprint" id="bAuto">Згенерувати 2 найкращі зараз</button>')+
+    (ideas.length?'<div class="cards">'+ideas.map((it,ix)=>'<div class="card"><div class="row" style="justify-content:space-between"><span class="prio p'+esc(it.priority||3)+'">P'+esc(it.priority||3)+'</span><span class="small mute">'+esc(KIND[it.kind]||it.kind)+' · '+esc(SRC[it.source]||it.source||'')+'</span></div><h3>'+esc(it.topic)+'</h3><p class="small">'+esc(it.why)+'</p>'+
+      '<div class="tags">'+(it.keyword?'<span class="tag">'+esc(it.keyword)+'</span>':'')+(it.url?'<span class="tag">'+esc(it.url.replace(/^https?:\/\/(www\.)?chisw\.com/,''))+'</span>':'')+'</div>'+
+      '<div class="row noprint" style="margin-top:auto">'+(it.brief_id?'<button class="btn" data-open="'+esc(it.brief_id)+'">Відкрити ТЗ</button>':'<button class="btn" data-idea="'+ix+'">Згенерувати</button>')+'</div></div>').join('')+'</div>':'<p class="empty">Ідеї з’являться після наступного щоденного оновлення.</p>')+'</div>';
+  if(D.briefIndex.length)h+='<div class="p s12 t5">'+hd('Готові ТЗ')+'<div class="pills" id="bHist">'+D.briefIndex.slice(0,60).map(b=>'<button class="pill" data-id="'+esc(b.id)+'"><b>'+esc(KIND[b.kind]||'')+'</b> · '+esc(b.topic||b.keyword)+' <span class="mute">'+esc(b.date)+'</span></button>').join('')+'</div></div>';
+  el.firstElementChild.insertAdjacentHTML('beforeend',h+'<div class="s12" id="bOut"></div>');
+  const kind=$('#bKind');kind.onchange=()=>{$('#bNotesL').textContent=kind.value==='case'?'Факти кейсу (якщо немає URL): клієнт, задача, команда, стек, результати':'Побажання (необов’язково)'};
+  const pre=store.get('prefillBrief',null);if(pre){$('#bTopic').value=pre.topic||'';$('#bKw').value=pre.keyword||'';$('#bNotes').value=pre.notes||'';store.set('prefillBrief',null)}
+  $('#bForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#bTopic').value.trim(),isUrl=/^https?:\/\//.test(t);
+    genBrief({kind:kind.value,topic:isUrl?'':t,url:isUrl?t:'',keyword:$('#bKw').value.trim(),notes:$('#bNotes').value.trim()},t,$('#bBtn'))});
+  el.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{const it=ideas[+b.dataset.idea];genBrief({kind:it.kind||'auto',topic:it.topic||'',url:it.url||'',keyword:it.keyword||'',notes:'From idea: '+(it.why||'')},it.topic,b)});
+  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openBrief(b.dataset.open));
+  $('#bAuto').onclick=async()=>{const id=rid(),b=$('#bAuto');b.disabled=true;try{await dispatch('seo-brief-auto.yml',{count:'2',request_id:id});await watch('seo-brief-auto.yml',id,'Автогенерація 2 ТЗ');await load();location.hash='brief'}catch(err){status(err.message,1)}finally{b.disabled=false}};
+  const hb=$('#bHist');if(hb)hb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openBrief(b.dataset.id)});
   showBrief();
 }
+async function openBrief(id){status('Завантажую…');try{D.brief=await readJSON('briefs/'+id+'.json');status('');showBrief();$('#bOut').scrollIntoView({behavior:'smooth'})}catch(err){status(err.message,1)}}
 function cur(v,lim){v=v||{};const n=(v.recommended||'').length;return (v.current?'<p class="small mute" style="margin:0 0 4px">Зараз: '+esc(v.current)+'</p>':'')+'<p style="margin:0">'+esc(v.recommended)+'</p>'+(lim?'<p class="small mono '+(n>lim?'down':'mute')+'" style="margin:4px 0 0">'+n+' / '+lim+' символів</p>':'')}
+function linkify(t){return esc(t).replace(/https?:\/\/[^\s)<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').slice(0,48)+'…</a>')}
 function showBrief(){
-  const o=$('#bOut'),B=D.brief;if(!B){o.innerHTML='';return}
+  const o=$('#bOut'),B=D.brief;if(!o)return;if(!B){o.innerHTML='';return}
   const b=B.brief;
   if(!b){o.innerHTML='<div class="p">'+hd('ТЗ не згенеровано')+errs(B.errors)+'</div>';return}
-  const vol=b.keyword_volumes||{};
-  let h='<div class="grid"><div class="p s12">'+hd(esc(b.title_line),'<span class="tag">'+esc(KIND[B.kind]||B.kind)+'</span> <span class="small mono mute">'+esc((B.generated_at||'').slice(0,16).replace('T',' '))+' UTC</span>',
+  const vol=b.keyword_volumes||{},isCase=B.kind==='case';
+  let h='<div class="grid"><div class="p s12 dk">'+hd(esc(b.title_line),'<span class="tag">'+esc(KIND[B.kind]||B.kind)+'</span> <span class="small mono mute">'+esc((B.generated_at||'').slice(0,16).replace('T',' '))+' UTC</span>',
     '<div class="row noprint"><button class="btn pri" id="bDocx">Завантажити .docx</button><button class="btn" id="bCopy">Копіювати текст</button><button class="btn" id="bMd">.md</button></div>')+errs(B.errors)+'</div>';
-  h+='<div class="p s5">'+hd('Ключові слова',B.kind==='reopt'?'«+» — ключ уже є в поточному тексті':'Кожен ключ — один раз у точному входженні')+table([{h:'Ключ',f:r=>esc(r.kw)+(r.present?' <b class="up">+</b>':'')},{h:'Обсяг',n:1,f:r=>fmt(vol[r.kw])}],b.keywords_marked)+'</div>';
-  h+='<div class="p s7">'+hd('LSI')+'<div class="tags">'+(b.lsi||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><div class="kv" style="margin-top:16px"><div class="box"><span class="small mute">Обсяг тексту</span><p style="margin:4px 0 0"><b>~'+fmt(b.length_words)+'</b> слів</p></div><div class="box"><span class="small mute">URL</span><p style="margin:4px 0 0;overflow-wrap:anywhere">'+esc(b.url)+'</p></div></div></div>';
+  h+='<div class="p s5">'+hd('Ключові слова',B.kind==='reopt'?'«+» — ключ уже є в поточному тексті':'Кожен ключ — один раз у точному входженні')+table([{h:'Ключ',f:r=>esc(r.kw)+(r.present?' <b class="up">+</b>':'')},{h:'Обсяг',n:1,f:r=>fmt(vol[r.kw])}],b.keywords_marked)+
+    ((b.additional_keywords||[]).length?'<p class="small mute" style="margin:12px 0 6px">Додаткові ключі</p><div class="tags">'+b.additional_keywords.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>':'')+'</div>';
+  h+='<div class="p s7 t6">'+hd('LSI')+'<div class="tags">'+(b.lsi||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><div class="kv" style="margin-top:16px">'+(b.length_words?'<div class="box" style="background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.06))"><span class="small mute">Обсяг тексту</span><p style="margin:4px 0 0"><b>~'+fmt(b.length_words)+'</b> слів</p></div>':'')+'<div class="box" style="background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.06))"><span class="small mute">URL</span><p style="margin:4px 0 0;overflow-wrap:anywhere">'+esc(b.url)+'</p></div></div></div>';
   h+='<div class="p s12"><div class="kv"><div class="box"><span class="small mute">Title</span>'+cur(b.title,60)+'</div><div class="box"><span class="small mute">Meta Description</span>'+cur(b.meta,160)+'</div><div class="box"><span class="small mute">H1</span>'+cur(b.h1)+'</div></div></div>';
-  h+='<div class="p s12">'+hd('Структура',null)+((b.editor_notes||[]).length?'<ol class="small" style="margin:0 0 8px">'+b.editor_notes.map(n=>'<li>'+esc(String(n).replace(/^\s*\d+[.)]\s*/,''))+'</li>').join('')+'</ol>':'')+
-    (b.structure||[]).map(s=>'<div class="h2b"><h3><span class="mono mute small">'+esc(s.tag||'H2')+'</span> '+esc(s.heading)+'</h3>'+(s.note?'<p class="note" style="margin:4px 0">'+esc(s.note)+'</p>':'')+(s.context?'<p class="ctx">'+linkify(s.context)+'</p>':'')+
+  if(isCase){
+    h+='<div class="p s12">'+hd('Коментарі до кейсу')+'<div class="struct">'+(b.case_notes||[]).map((n,i)=>'<div class="h2b"><h3><span class="mono mute small">'+(i+1)+'</span> '+esc(String(n.title||'').replace(/^\s*\d+[.)]\s*/,''))+'</h3>'+(n.body?'<p class="ctx" style="color:var(--ink)">'+esc(n.body)+'</p>':'')+
+      (n.quotes||[]).map(q=>'<div class="quote">«'+esc(q.quote)+'» — <span class="note">'+esc(q.question)+'</span></div>').join('')+((n.points||[]).length?'<ul>'+n.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+
+      (n.instead?'<div class="cta"><b>Замість:</b> «'+esc(n.instead)+'»<br><b>Краще:</b> «'+esc(n.better)+'»</div>':'')+'</div>').join('')+'</div></div>';
+  }else{
+    h+='<div class="p s12">'+hd('Структура')+((b.editor_notes||[]).length?'<div class="box" style="margin-bottom:12px;background:var(--t2)"><ol class="small" style="margin:0;padding-left:20px">'+b.editor_notes.map(n=>'<li style="margin:4px 0">'+esc(String(n).replace(/^\s*\d+[.)]\s*/,''))+'</li>').join('')+'</ol></div>':'')+
+      '<div class="struct">'+(b.structure||[]).map(s=>'<div class="h2b"><h3><span class="mono mute small">'+esc(s.tag||'H2')+'</span> '+esc(s.heading)+'</h3>'+(s.note?'<p class="note" style="margin:4px 0">'+esc(s.note)+'</p>':'')+(s.context?'<p class="ctx">'+linkify(s.context)+'</p>':'')+
       ((s.h3||[]).length?'<ul>'+s.h3.map(x=>{x=typeof x==='string'?{heading:x}:x;return '<li><span class="mono mute small">H3</span> '+esc(x.heading)+(x.note?' <span class="note">— '+esc(x.note)+'</span>':'')+'</li>'}).join('')+'</ul>':'')+
-      (s.cta?'<div class="cta"><b>CTA:</b> '+esc(s.cta.text)+'<br><b>Button:</b> '+esc(s.cta.button)+'</div>':'')+'</div>').join('')+'</div>';
+      (s.cta?'<div class="cta"><b>CTA:</b> '+esc(s.cta.text)+'<br><b>Button:</b> '+esc(s.cta.button)+'</div>':'')+'</div>').join('')+'</div></div>';
+  }
   h+='<div class="p s7">'+hd('Перелінковка')+table([{h:'Сторінка',f:r=>link(r.url)},{h:'Анкор',f:r=>esc(r.anchor)}],b.internal_links)+'</div>';
-  h+='<div class="p s5">'+hd('Зображення та розмітка')+'<p class="small mute" style="margin:0 0 6px">Ключі для alt/title зображень</p><div class="tags">'+(b.image_keywords||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><p class="small" style="margin:14px 0 0">'+esc(b.microdata)+'</p><h3 style="margin:16px 0 6px">Рекомендовані URL</h3><ul class="list">'+(b.recommended_urls||[]).map(u=>'<li>'+link(u)+'</li>').join('')+'</ul></div></div>';
+  h+='<div class="p s5 t5">'+hd(isCase?'Рекомендовані URL':'Зображення та розмітка')+(isCase?'':'<p class="small mute" style="margin:0 0 6px">Ключі для alt/title зображень</p><div class="tags">'+(b.image_keywords||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><p class="small" style="margin:14px 0 0">'+esc(b.microdata)+'</p><h3 style="margin:16px 0 6px">Рекомендовані URL</h3>')+'<ul class="list">'+(b.recommended_urls||[]).map(u=>'<li>'+link(u)+'</li>').join('')+'</ul></div></div>';
   o.innerHTML=h;
   const name=(b.h1&&b.h1.recommended||B.topic||'tz').replace(/[^A-Za-z0-9]+/g,'_').slice(0,60);
-  $('#bDocx').onclick=async()=>{try{save('TZ_'+name+'.docx',await readBlob('briefs/'+B.id+'.docx'))}catch(e){status(e.message,1)}};
+  $('#bDocx').onclick=async()=>{try{save((isCase?'Case_':'TZ_')+name+'.docx',await readBlob('briefs/'+B.id+'.docx'))}catch(e){status(e.message,1)}};
   $('#bMd').onclick=()=>save('TZ_'+name+'.md',txt(B.markdown||'','text/markdown'));
   $('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(B.markdown||'');status('ТЗ скопійовано')}catch{status('Браузер не дав скопіювати — завантажте .md',1)}};
 }
-function linkify(t){return esc(t).replace(/https?:\/\/[^\s)<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').slice(0,48)+'…</a>')}
 
 /* ---------- Report ---------- */
 function reportMd(){
@@ -519,7 +559,7 @@ function csv(){
 function renderReport(){
   const el=$('#v-report');if(!D.latest){el.innerHTML='<div class="p empty">Спершу оновіть дані.</div>';return}
   const hist=D.history.slice(-90);
-  el.innerHTML='<div class="grid"><div class="p s12">'+hd('Звіт за період','Готовий текст для звіту керівнику: показники зі змінами, головне, запити, сторінки, конкуренти, тренди, аналіз.')+'<div class="row noprint">'+
+  el.innerHTML='<div class="grid"><div class="p s12 t1">'+hd('Звіт за період','Готовий текст для звіту керівнику: показники зі змінами, головне, запити, сторінки, конкуренти, тренди, аналіз.')+'<div class="row noprint">'+
     '<button class="btn pri" id="rCopy">Копіювати Markdown</button><button class="btn" id="rMd">Завантажити .md</button><button class="btn" id="rCsv">CSV запитів</button><button class="btn" id="rPrint">Друк / PDF</button><button class="btn" id="rNotion">Зібрати й надіслати в Notion</button></div></div>'+
     '<div class="p s12 noprint">'+hd('Історія щоденних знімків','Кліки з Google за 28 днів на дату знімка · '+hist.length+' знімків')+'<div class="fig" id="chHist" style="min-height:190px"><svg></svg></div></div>'+
     '<div class="p s12 md" id="rBody"></div></div>';
@@ -541,8 +581,8 @@ async function load(){
   if(!cfg.token){openSettings();return}
   status('Завантажую дані з GitHub…');
   try{
-    const [l,h,t,k,c,b]=await Promise.all(['latest.json','history.json','trends.json','keywords/index.json','competitors/index.json','briefs/index.json'].map(readJSON));
-    Object.assign(D,{latest:l,history:h||[],trends:t,kwIndex:k||[],compIndex:c||[],briefIndex:b||[]});
+    const [l,h,t,k,c,b,i]=await Promise.all(['latest.json','history.json','trends.json','keywords/index.json','competitors/index.json','briefs/index.json','brief_ideas.json'].map(readJSON));
+    Object.assign(D,{latest:l,history:h||[],trends:t,kwIndex:k||[],compIndex:c||[],briefIndex:b||[],ideas:i});
     $('#stamp').textContent=l?'оновлено '+new Date(l.generated_at).toLocaleString('uk-UA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'даних ще немає';
     status('');route();
   }catch(e){status(e.message,1);route()}
