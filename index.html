@@ -407,12 +407,16 @@ function queryTable(k,rows){
   return table(base.concat(cols),(rows||[]).slice(0,25));
 }
 function clarity(c){
-  if(!c||!c.enabled)return '<p class="mute">Clarity не підключено. Додайте секрет <b>CLARITY_TOKEN</b> у GitHub (Settings → Secrets → Actions).</p>';
+  if(!c||!c.enabled){
+    if(c&&c.reason==='limit')return '<p class="mute">Clarity підключено, але денний ліміт API (10 запитів) вичерпано. Дані з’являться після наступного щоденного збору.</p>';
+    if(c&&c.reason==='error')return '<p class="mute">Clarity підключено, але API повернув помилку: '+esc(c.error||'')+'</p>';
+    return '<p class="mute">Clarity не підключено. Додайте секрет <b>CLARITY_TOKEN</b> у GitHub (Settings → Secrets → Actions).</p>'}
+  const when=c.fetched_at?new Date(c.fetched_at).toLocaleString('uk-UA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
   const m=c.metrics||{},g=(n,k)=>(m[n]||{})[k];
   return '<div class="kpis">'+[['Сесії за добу',g('Traffic','totalSessionCount')],['Користувачі',g('Traffic','distinctUserCount')],['Глибина скролу',g('ScrollDepth','averageScrollDepth'),'%'],['Активний час, с',g('EngagementTime','activeTime')],
     ['Сесії з rage-кліками',g('RageClickCount','sessionsWithMetricPercentage'),'%'],['Сесії з dead-кліками',g('DeadClickCount','sessionsWithMetricPercentage'),'%']]
     .map(([l,v,s])=>'<div class="kpi"><span>'+l+'</span><b>'+fmt(v)+(v!=null&&s?s:'')+'</b></div>').join('')+'</div>'+
-    '<p class="small mute" style="margin:10px 0 14px">Clarity віддає дані лише за останню добу — історія накопичується з кожним щоденним запуском.</p>'+
+    '<p class="small mute" style="margin:10px 0 14px">Дані Clarity за добу до '+esc(when)+(c.stale_reason?' · ліміт API вичерпано, показано останній знімок':'')+'. Clarity дозволяє ~10 запитів на день, тому оновлюється раз на добу.</p>'+
     table([{h:'Сторінка з проблемними кліками',f:r=>link(r.url)},{h:'Сесії',k:'sessions',n:1},{h:'Rage',k:'RageClickCount',n:1},{h:'Dead',k:'DeadClickCount',n:1},{h:'Quickback',k:'QuickbackClick',n:1}],(c.problem_pages||[]).slice(0,12),'Проблемних сторінок не знайдено');
 }
 
